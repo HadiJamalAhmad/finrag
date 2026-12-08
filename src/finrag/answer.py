@@ -18,10 +18,23 @@ from finrag.tracing import NULL
 
 REFUSAL = "I don't know based on the filings provided."
 
-PROMPT = """You are a financial analyst assistant. Answer ONLY from the numbered SEC filing
-excerpts below. Cite every sentence with its excerpt number, like [1] or [2][3].
-Copy figures exactly as written in the excerpts, with their units.
-If the excerpts do not contain the answer, reply exactly: {refusal}
+# v2, 2026-12-08: the v1 wording ("Copy figures exactly...", then the excerpts, then
+# "Answer:") led small models to paste excerpt [1], header included (form.py). v2 asks for
+# a short answer in the model's own words, says "quote" for figures, and shows the
+# expected form once, on an invented company so it cannot leak a real figure.
+PROMPT = """You are a financial analyst assistant. Answer the question using ONLY the
+numbered SEC filing excerpts below.
+
+Rules:
+- Write a short answer of one to four sentences in your own words. Never reproduce an
+  excerpt or its header.
+- Quote each figure exactly as written in the excerpts, with its unit.
+- End every sentence with the number of the excerpt it comes from, like [1] or [2][3].
+- If the excerpts do not contain the answer, reply exactly: {refusal}
+
+The expected form, on an invented company:
+Question: What was Example Corp's total revenue in 2024?
+Answer: Example Corp's total revenue in 2024 was $5,210 million, up 4% from 2023 [2].
 
 Excerpts:
 {context}
