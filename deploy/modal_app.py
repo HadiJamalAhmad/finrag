@@ -14,7 +14,7 @@ The corpus is in the Volume `finrag-data`, uploaded from this PC (data/ is gitig
 - facts/*.json (company facts for the agent; cached, so SEC is never called from
   Modal and the SEC User-Agent never leaves .env)
 
-Models (src/finrag/models.py): llama-3b (default), qwen3-4b, mistral-24b. Mistral
+Models (src/finrag/models.py): mistral-24b (default), llama-3b, qwen3-4b. Mistral
 Small 24B is ~15 GB at 4-bit, so the GPU has 24 GB: an L4, or an A10G when no L4 is
 free. Each answer's cost estimate uses the GPU the container actually got.
 
@@ -38,7 +38,7 @@ DATA = ROOT / "data"
 # 24 GB for Mistral Small 24B. L4 first; A10G when Modal has no L4 free (seen on
 # 2026-11-09: the first bake-off waited 30 minutes for an L4 and never started).
 GPUS = ["L4", "A10G"]
-DEFAULT_MODEL = "llama-3b"
+DEFAULT_MODEL = "mistral-24b"  # = finrag.models.DEFAULT_MODEL (tests/test_default_model.py)
 EMBED = "BAAI/bge-small-en-v1.5"
 OLLAMA = "http://127.0.0.1:11434"
 # Modal re-imports this file inside the container, where pyproject.toml does not exist:

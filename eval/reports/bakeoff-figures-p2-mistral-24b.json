@@ -1,0 +1,172 @@
+{
+  "generated_at": "2026-12-08T14:00:51+00:00",
+  "n_cases": 8,
+  "mode": "full",
+  "recall@5": 1.0,
+  "mrr": 1.0,
+  "false_accept_rate": null,
+  "correct_refusal_rate": null,
+  "over_refusal_rate": 0.25,
+  "n_answerable": 8,
+  "n_unanswerable": 0,
+  "copy_rate": 0.0,
+  "figure_accuracy": 0.75,
+  "n_figure_cases": 8,
+  "model": {
+    "preset": "mistral-24b",
+    "label": "Mistral Small 3.2 24B",
+    "model_id": "mistral-small3.2:24b",
+    "provider": "ollama",
+    "digest": "5a408ab55df5c1b5cf46533c368813b30bf9e4d8fc39263bf2a3338cfa3b895b",
+    "hf_revision": null,
+    "gpu": "L4"
+  },
+  "latency_s": {
+    "mean": 10.79,
+    "p50": 4.97,
+    "p95": 49.78
+  },
+  "usage": {
+    "llm_answers": 8,
+    "prompt_tokens": 27796,
+    "completion_tokens": 274,
+    "llm_seconds": 85.7,
+    "est_cost_usd_total": 0.019,
+    "est_cost_usd_per_llm_answer": 0.00238
+  },
+  "cases": [
+    {
+      "id": "aapl-net-sales-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 49.78,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Apple's total net sales in fiscal 2026 were $478,834 million [2][3].",
+      "figure_ok": true,
+      "prompt_tokens": 3818,
+      "completion_tokens": 28,
+      "est_cost_usd": 0.011044
+    },
+    {
+      "id": "aapl-net-income-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 4.97,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Apple's net income in fiscal 2026 was $132,175 million [4].",
+      "figure_ok": true,
+      "prompt_tokens": 3910,
+      "completion_tokens": 25,
+      "est_cost_usd": 0.001087
+    },
+    {
+      "id": "msft-revenue-2026",
+      "answerable": true,
+      "refused": true,
+      "stage": "model",
+      "seconds": 4.47,
+      "figure_ok": false,
+      "prompt_tokens": 4083,
+      "completion_tokens": 13,
+      "est_cost_usd": 0.000978
+    },
+    {
+      "id": "msft-net-income-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 8.75,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Microsoft's net income in fiscal year 2026 was **$133,749 million**.\n\nThis information is derived from the **Cash Flows Statements** section of Microsoft's 10-K filing for the fiscal year ended June 30, 2026, where net income is listed as $133,749 million.\n\n[4] (MSFT 10-K 2026-06-30, Financial Statements and Supplementary Data)",
+      "figure_ok": true,
+      "prompt_tokens": 2051,
+      "completion_tokens": 108,
+      "est_cost_usd": 0.001926
+    },
+    {
+      "id": "nvda-revenue-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 6.15,
+      "copy_ratio": 0.364,
+      "copied": false,
+      "answer": "NVIDIA's total revenue for fiscal year 2026 was $215.9 billion, up 65% from the previous year [1][5].",
+      "figure_ok": true,
+      "prompt_tokens": 3668,
+      "completion_tokens": 38,
+      "est_cost_usd": 0.001349
+    },
+    {
+      "id": "nvda-datacenter-2026",
+      "answerable": true,
+      "refused": true,
+      "stage": "model",
+      "seconds": 3.35,
+      "figure_ok": false,
+      "prompt_tokens": 3560,
+      "completion_tokens": 12,
+      "est_cost_usd": 0.000727
+    },
+    {
+      "id": "jpm-net-income-2025",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 4.47,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "JPMorgan Chase's net income in 2025 was $57.0 billion [1].",
+      "figure_ok": true,
+      "prompt_tokens": 3400,
+      "completion_tokens": 24,
+      "est_cost_usd": 0.000974
+    },
+    {
+      "id": "jpm-net-revenue-2025",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 4.38,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "JPMorgan Chase's total net revenue in 2025 was $182.4 billion [3].",
+      "figure_ok": true,
+      "prompt_tokens": 3306,
+      "completion_tokens": 26,
+      "est_cost_usd": 0.000955
+    }
+  ],
+  "gates": {
+    "recall@5": {
+      "value": 1.0,
+      "threshold": ">= 0.8",
+      "pass": true
+    },
+    "mrr": {
+      "value": 1.0,
+      "threshold": ">= 0.6",
+      "pass": true
+    },
+    "false_accept_rate": {
+      "value": null,
+      "threshold": "<= 0.1",
+      "pass": false
+    },
+    "copy_rate": {
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "pass": true
+    },
+    "figure_accuracy": {
+      "value": 0.75,
+      "threshold": ">= 0.8",
+      "pass": false
+    }
+  }
+}

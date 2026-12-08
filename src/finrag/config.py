@@ -9,6 +9,8 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from finrag.models import DEFAULT_MODEL
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -52,8 +54,8 @@ class Settings:
     # Optional: vLLM started with --api-key. repr=False like every other secret.
     vllm_api_key: str = field(default_factory=lambda: os.environ.get("VLLM_API_KEY", ""),
                               repr=False)
-    # A preset name from finrag.models.MODEL_REGISTRY (llama-3b | qwen3-4b | mistral-24b).
-    model: str = os.environ.get("FINRAG_MODEL", "llama-3b")
+    # A preset name from finrag.models.MODEL_REGISTRY; unset: finrag.models.DEFAULT_MODEL.
+    model: str = os.environ.get("FINRAG_MODEL", DEFAULT_MODEL)
     # The GPU the model runs on, for the cost estimate (finrag.models.GPU_USD_PER_HOUR).
     gpu: str = os.environ.get("FINRAG_GPU", "L4")
     # Hosted models (opt-in) and tracing. repr=False: a printed Settings never shows a key.

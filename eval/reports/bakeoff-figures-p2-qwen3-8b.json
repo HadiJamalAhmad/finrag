@@ -1,0 +1,175 @@
+{
+  "generated_at": "2026-12-08T14:05:48+00:00",
+  "n_cases": 8,
+  "mode": "full",
+  "recall@5": 1.0,
+  "mrr": 1.0,
+  "false_accept_rate": null,
+  "correct_refusal_rate": null,
+  "over_refusal_rate": 0.125,
+  "n_answerable": 8,
+  "n_unanswerable": 0,
+  "copy_rate": 0.0,
+  "figure_accuracy": 0.875,
+  "n_figure_cases": 8,
+  "model": {
+    "preset": "qwen3-8b",
+    "label": "Alibaba Qwen3 8B",
+    "model_id": "qwen3:8b",
+    "provider": "ollama",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "hf_revision": null,
+    "gpu": "L4"
+  },
+  "latency_s": {
+    "mean": 50.48,
+    "p50": 24.4,
+    "p95": 214.92
+  },
+  "usage": {
+    "llm_answers": 8,
+    "prompt_tokens": 25452,
+    "completion_tokens": 13152,
+    "llm_seconds": 403.1,
+    "est_cost_usd_total": 0.0896,
+    "est_cost_usd_per_llm_answer": 0.0112
+  },
+  "cases": [
+    {
+      "id": "aapl-net-sales-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 89.18,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Apple's total net sales in fiscal 2026 were $478,834 million [2], as confirmed by the financial statements [3].",
+      "figure_ok": true,
+      "prompt_tokens": 3271,
+      "completion_tokens": 1144,
+      "est_cost_usd": 0.019799
+    },
+    {
+      "id": "aapl-net-income-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 9.5,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Apple's net income in fiscal 2026 was $132,175 million [4].",
+      "figure_ok": true,
+      "prompt_tokens": 3347,
+      "completion_tokens": 336,
+      "est_cost_usd": 0.002093
+    },
+    {
+      "id": "msft-revenue-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 8.16,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Microsoft's total revenue in fiscal year 2026 was $331,839 million [1].",
+      "figure_ok": true,
+      "prompt_tokens": 3525,
+      "completion_tokens": 278,
+      "est_cost_usd": 0.001794
+    },
+    {
+      "id": "msft-net-income-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 14.68,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Microsoft's net income in fiscal year 2026 was $133,749 million [4].",
+      "figure_ok": true,
+      "prompt_tokens": 3586,
+      "completion_tokens": 558,
+      "est_cost_usd": 0.003243
+    },
+    {
+      "id": "nvda-revenue-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 24.4,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "NVIDIA's total revenue for fiscal year 2026 was $215,938 million [1].",
+      "figure_ok": true,
+      "prompt_tokens": 3114,
+      "completion_tokens": 964,
+      "est_cost_usd": 0.005403
+    },
+    {
+      "id": "nvda-datacenter-2026",
+      "answerable": true,
+      "refused": true,
+      "stage": "model",
+      "seconds": 214.92,
+      "figure_ok": false,
+      "prompt_tokens": 3008,
+      "completion_tokens": 8192,
+      "est_cost_usd": 0.047735
+    },
+    {
+      "id": "jpm-net-income-2025",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 30.58,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "JPMorgan Chase's net income in 2025 was $57.0 billion, down 2% from 2024 [1].",
+      "figure_ok": true,
+      "prompt_tokens": 2847,
+      "completion_tokens": 1205,
+      "est_cost_usd": 0.006774
+    },
+    {
+      "id": "jpm-net-revenue-2025",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 12.38,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "JPMorgan Chase's total net revenue in 2025 was $182.4 billion, up 3% from 2024 [3].",
+      "figure_ok": true,
+      "prompt_tokens": 2754,
+      "completion_tokens": 475,
+      "est_cost_usd": 0.002732
+    }
+  ],
+  "gates": {
+    "recall@5": {
+      "value": 1.0,
+      "threshold": ">= 0.8",
+      "pass": true
+    },
+    "mrr": {
+      "value": 1.0,
+      "threshold": ">= 0.6",
+      "pass": true
+    },
+    "false_accept_rate": {
+      "value": null,
+      "threshold": "<= 0.1",
+      "pass": false
+    },
+    "copy_rate": {
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "pass": true
+    },
+    "figure_accuracy": {
+      "value": 0.875,
+      "threshold": ">= 0.8",
+      "pass": true
+    }
+  }
+}

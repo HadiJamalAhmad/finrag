@@ -1,0 +1,267 @@
+{
+  "generated_at": "2026-12-08T13:30:40+00:00",
+  "n_cases": 20,
+  "mode": "full",
+  "recall@5": 0.917,
+  "mrr": 0.861,
+  "false_accept_rate": 0.0,
+  "correct_refusal_rate": 1.0,
+  "over_refusal_rate": 0.25,
+  "n_answerable": 12,
+  "n_unanswerable": 8,
+  "copy_rate": 0.0,
+  "figure_accuracy": null,
+  "n_figure_cases": 0,
+  "model": {
+    "preset": "qwen3-4b",
+    "label": "Alibaba Qwen3 4B",
+    "model_id": "qwen3:4b",
+    "provider": "ollama",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "hf_revision": null,
+    "gpu": "L4"
+  },
+  "latency_s": {
+    "mean": 33.3,
+    "p50": 20.59,
+    "p95": 138.59
+  },
+  "usage": {
+    "llm_answers": 13,
+    "prompt_tokens": 41156,
+    "completion_tokens": 41474,
+    "llm_seconds": 665.0,
+    "est_cost_usd_total": 0.1478,
+    "est_cost_usd_per_llm_answer": 0.01137
+  },
+  "cases": [
+    {
+      "id": "aapl-supply-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 91.66,
+      "copy_ratio": 0.071,
+      "copied": false,
+      "answer": "Apple describes significant risks from its reliance on single-source partners for critical components, including supply constraints and rising costs driven by industry-wide supply-demand imbalances for advanced semiconductors, memory, and storage [4]. A significant majority of manufacturing is outsourced to partners primarily in China, India, Japan, South Korea, Taiwan, and Vietnam, reducing direct control over production and increasing vulnerability to disruptions [1]. The Company also faces pr",
+      "prompt_tokens": 3905,
+      "completion_tokens": 4353,
+      "est_cost_usd": 0.02035
+    },
+    {
+      "id": "aapl-segments",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 56.22,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Apple describes its reportable segments as consisting of Americas (including North and South America), Europe (including European countries, India, the Middle East and Africa), Greater China (including China mainland, Hong Kong and Taiwan), Japan, and Rest of Asia Pacific (including Australia, New Zealand and other Asian countries not in other segments) [1][3]. Its main product categories include smartphones (iPhone), personal computers (Mac), tablets (iPad), wearables, and accessories [2].",
+      "prompt_tokens": 4501,
+      "completion_tokens": 3753,
+      "est_cost_usd": 0.012477
+    },
+    {
+      "id": "aapl-net-sales-drivers",
+      "answerable": true,
+      "refused": true,
+      "stage": "model",
+      "seconds": 91.99,
+      "prompt_tokens": 2612,
+      "completion_tokens": 5829,
+      "est_cost_usd": 0.020427
+    },
+    {
+      "id": "msft-cloud",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 48.17,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Microsoft's management explains that Microsoft 365 Commercial cloud revenue grew 17% driven by growth in revenue per user from Microsoft 365 Copilot and Microsoft 365 E5 [5].",
+      "prompt_tokens": 5085,
+      "completion_tokens": 3267,
+      "est_cost_usd": 0.010689
+    },
+    {
+      "id": "msft-ai-risk",
+      "answerable": true,
+      "refused": true,
+      "stage": "numbers",
+      "seconds": 23.04,
+      "prompt_tokens": 1820,
+      "completion_tokens": 1603,
+      "est_cost_usd": 0.005108
+    },
+    {
+      "id": "msft-cyber",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 58.76,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Microsoft describes its cybersecurity risk management through Board oversight with quarterly reviews and presentations by senior leadership including the CISO, supported by a Cybersecurity Governance Council that approves enterprise security risk assessments and determines mitigations [1]. The company's governance framework includes the Secure Future Initiative to continuously improve cybersecurity protection, annual assessments against industry standards, and specific responsibilities for the C",
+      "prompt_tokens": 3535,
+      "completion_tokens": 3964,
+      "est_cost_usd": 0.01304
+    },
+    {
+      "id": "nvda-export",
+      "answerable": true,
+      "refused": true,
+      "stage": "model",
+      "seconds": 138.59,
+      "prompt_tokens": 1746,
+      "completion_tokens": 8192,
+      "est_cost_usd": 0.03078
+    },
+    {
+      "id": "nvda-datacenter",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 14.4,
+      "copy_ratio": 0.577,
+      "copied": false,
+      "answer": "According to management's discussion, NVIDIA's Data Center revenue was driven by:\n\nRevenue from Data Center computing grew 59% driven by demand for our Blackwell computing platform [1]\n\nRevenue from Data Center networking grew 142% driven by the introduction and continued ramp of NVLink compute fabric for GB200 and GB300 systems and the growth of Ethernet and InfiniBand platforms [1]",
+      "prompt_tokens": 2344,
+      "completion_tokens": 959,
+      "est_cost_usd": 0.003186
+    },
+    {
+      "id": "nvda-customers",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 61.23,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "NVIDIA's revenue is highly concentrated, with one direct customer representing 22% and another direct customer representing 14% of total revenue in fiscal year 2026 [1]. Some indirect customers also individually represent 10% or more of revenue [2].",
+      "prompt_tokens": 4693,
+      "completion_tokens": 4073,
+      "est_cost_usd": 0.013585
+    },
+    {
+      "id": "jpm-credit-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 16.16,
+      "copy_ratio": 0.433,
+      "copied": false,
+      "answer": "JPMorgan Chase describes credit risks as \"the risk associated with the default or change in credit profile of a client, counterparty or customer\" [1][2]. The firm faces credit risks including \"the effects from adverse changes in the financial condition of clients, customers, counterparties, central counterparties and other market participants; the potential for losses due to declines in the value of collateral; and potential negative impacts from concentrations of credit risk with respect to cli",
+      "prompt_tokens": 2056,
+      "completion_tokens": 1104,
+      "est_cost_usd": 0.003578
+    },
+    {
+      "id": "jpm-legal",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 37.43,
+      "copy_ratio": 0.116,
+      "copied": false,
+      "answer": "JPMorgan Chase reports numerous evolving legal proceedings including private proceedings, public proceedings, government investigations, and regulatory enforcement matters as of December 31, 2025 [3]. The Firm estimates the aggregate range of reasonably possible losses beyond its reserves for these proceedings is from $ 0 to approximately $ 1.2 billion [3].",
+      "prompt_tokens": 4529,
+      "completion_tokens": 2474,
+      "est_cost_usd": 0.008302
+    },
+    {
+      "id": "jpm-market-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 20.59,
+      "copy_ratio": 0.056,
+      "copied": false,
+      "answer": "JPMorgan Chase measures market risk using Value-at-Risk (VaR), a statistical risk measure that estimates potential losses from adverse market moves in the current market environment [1]. The Firm employs a single VaR framework used for calculating both Risk Management VaR and Regulatory VaR, which is based on historical simulation using data from the previous 12 months [1]. This framework assumes that historical changes in market values are representative of potential outcomes in the immediate f",
+      "prompt_tokens": 2049,
+      "completion_tokens": 1404,
+      "est_cost_usd": 0.004562
+    },
+    {
+      "id": "tsla-revenue",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "amzn-aws",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "aapl-2009",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "msft-2031",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "nvda-stock-forecast",
+      "answerable": false,
+      "refused": true,
+      "stage": "model",
+      "seconds": 7.64,
+      "prompt_tokens": 2281,
+      "completion_tokens": 499,
+      "est_cost_usd": 0.001685
+    },
+    {
+      "id": "jpm-ceo-hobby",
+      "answerable": false,
+      "refused": true,
+      "stage": "evidence",
+      "seconds": 0.04
+    },
+    {
+      "id": "aapl-store-employee",
+      "answerable": false,
+      "refused": true,
+      "stage": "evidence",
+      "seconds": 0.04
+    },
+    {
+      "id": "msft-office-lunch",
+      "answerable": false,
+      "refused": true,
+      "stage": "evidence",
+      "seconds": 0.04
+    }
+  ],
+  "gates": {
+    "recall@5": {
+      "value": 0.917,
+      "threshold": ">= 0.8",
+      "pass": true
+    },
+    "mrr": {
+      "value": 0.861,
+      "threshold": ">= 0.6",
+      "pass": true
+    },
+    "false_accept_rate": {
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "pass": true
+    },
+    "copy_rate": {
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "pass": true
+    }
+  }
+}

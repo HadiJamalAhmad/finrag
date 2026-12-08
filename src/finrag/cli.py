@@ -281,7 +281,7 @@ def main() -> None:
 
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--model", choices=list(MODEL_REGISTRY),
-                        help="model preset (default: FINRAG_MODEL, then llama-3b)")
+                        help="model preset (default: FINRAG_MODEL, then mistral-24b)")
     p = argparse.ArgumentParser(prog="finrag")
     sub = p.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("fetch", help="download filings from SEC EDGAR")

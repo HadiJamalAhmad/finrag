@@ -4,8 +4,8 @@ Adding a model is one line here (an Ollama model also needs its digest in
 deploy/models.lock); choosing one is one environment variable, `FINRAG_MODEL`, the
 `--model` flag, or the `model` field of an API request:
 
-    FINRAG_MODEL = llama-3b | qwen3-4b | qwen3-8b | mistral-24b | gpt-luna | claude-haiku
-                 | mistral-7b-vllm | gemma-4-31b-free
+    FINRAG_MODEL = mistral-24b (default) | llama-3b | qwen3-4b | qwen3-8b | gpt-luna
+                 | claude-haiku | mistral-7b-vllm | gemma-4-31b-free
 
 Two kinds of preset behind the same calls (answer.generate, the agent's chat model):
 - provider "ollama": open weights on our own GPU, pinned by digest. No question or
@@ -155,7 +155,11 @@ MODEL_REGISTRY: dict[str, ModelPreset] = {
 SELF_HOSTED = ("ollama", "vllm")
 # The presets on our own GPU (the image pulls them; the bake-off's default set).
 OLLAMA_MODELS = [n for n, p in MODEL_REGISTRY.items() if p.provider == "ollama"]
-DEFAULT_MODEL = "llama-3b"
+# The default answers the public site. mistral-24b since 2026-12-08: with prompt v2,
+# llama-3b over-refused 5 of 12 answerable seed questions and half the figures suite
+# (README, "A defect found while filming"). The one place the default is written:
+# config.py, deploy/modal_app.py and web/index.html follow it (tests/test_default_model.py).
+DEFAULT_MODEL = "mistral-24b"
 
 # Modal list prices in USD per GPU-hour, read on 2026-11-09 (modal.com/pricing).
 # Re-check before quoting a cost: these are inputs to an estimate, not measurements.
@@ -165,7 +169,7 @@ LOCK_PATH = Path(__file__).resolve().parents[2] / "deploy" / "models.lock"
 
 
 def get(name: str | None = None) -> ModelPreset:
-    """The preset called *name* (default: FINRAG_MODEL, then llama-3b). Unknown fails loudly."""
+    """The preset called *name* (else FINRAG_MODEL, else DEFAULT_MODEL). Unknown fails loudly."""
     name = name or os.environ.get("FINRAG_MODEL") or DEFAULT_MODEL
     if name not in MODEL_REGISTRY:
         raise ValueError(f"unknown model {name!r}; options: {', '.join(MODEL_REGISTRY)}")

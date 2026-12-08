@@ -46,9 +46,9 @@ def test_registry_matches_the_lock_file():
 
 def test_default_env_choice_and_a_loud_failure_on_unknown(monkeypatch):
     monkeypatch.delenv("FINRAG_MODEL", raising=False)
-    assert models.get().name == "llama-3b"
-    monkeypatch.setenv("FINRAG_MODEL", "mistral-24b")
-    assert models.get().model_id == "mistral-small3.2:24b"
+    assert models.get().name == models.DEFAULT_MODEL == "mistral-24b"
+    monkeypatch.setenv("FINRAG_MODEL", "llama-3b")  # the variable beats the default
+    assert models.get().model_id == "llama3.2:3b"
     with pytest.raises(ValueError,
                        match="options: llama-3b, qwen3-4b, qwen3-8b, mistral-24b, gpt-luna"):
         models.get("gpt-5")

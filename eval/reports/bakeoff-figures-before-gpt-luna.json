@@ -1,0 +1,168 @@
+{
+  "generated_at": "2026-12-08T12:45:39+00:00",
+  "n_cases": 8,
+  "mode": "full",
+  "recall@5": 1.0,
+  "mrr": 1.0,
+  "false_accept_rate": null,
+  "correct_refusal_rate": null,
+  "over_refusal_rate": 0.125,
+  "n_answerable": 8,
+  "n_unanswerable": 0,
+  "copy_rate": 0.0,
+  "figure_accuracy": 0.875,
+  "n_figure_cases": 8,
+  "model": {
+    "preset": "gpt-luna",
+    "label": "OpenAI GPT-6 Luna",
+    "model_id": "gpt-6-luna",
+    "provider": "openai",
+    "digest": null,
+    "hf_revision": null,
+    "gpu": null
+  },
+  "latency_s": {
+    "mean": 2.01,
+    "p50": 2.17,
+    "p95": 3.17
+  },
+  "usage": {
+    "llm_answers": 8,
+    "prompt_tokens": 20220,
+    "completion_tokens": 176,
+    "llm_seconds": 15.6,
+    "est_cost_usd_total": 0.0021,
+    "est_cost_usd_per_llm_answer": 0.00026
+  },
+  "cases": [
+    {
+      "id": "aapl-net-sales-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.72,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "figure_ok": true,
+      "prompt_tokens": 2556,
+      "completion_tokens": 24,
+      "est_cost_usd": 0.000268
+    },
+    {
+      "id": "aapl-net-income-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.2,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "figure_ok": true,
+      "prompt_tokens": 2643,
+      "completion_tokens": 22,
+      "est_cost_usd": 0.000275
+    },
+    {
+      "id": "msft-revenue-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 3.17,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "figure_ok": true,
+      "prompt_tokens": 2697,
+      "completion_tokens": 21,
+      "est_cost_usd": 0.00028
+    },
+    {
+      "id": "msft-net-income-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.17,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "figure_ok": true,
+      "prompt_tokens": 2714,
+      "completion_tokens": 23,
+      "est_cost_usd": 0.000283
+    },
+    {
+      "id": "nvda-revenue-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.37,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "figure_ok": true,
+      "prompt_tokens": 2494,
+      "completion_tokens": 24,
+      "est_cost_usd": 0.000261
+    },
+    {
+      "id": "nvda-datacenter-2026",
+      "answerable": true,
+      "refused": true,
+      "stage": "model",
+      "seconds": 1.36,
+      "figure_ok": false,
+      "prompt_tokens": 2462,
+      "completion_tokens": 12,
+      "est_cost_usd": 0.000252
+    },
+    {
+      "id": "jpm-net-income-2025",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.79,
+      "copy_ratio": 0.5,
+      "copied": false,
+      "figure_ok": true,
+      "prompt_tokens": 2363,
+      "completion_tokens": 25,
+      "est_cost_usd": 0.000249
+    },
+    {
+      "id": "jpm-net-revenue-2025",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.31,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "figure_ok": true,
+      "prompt_tokens": 2291,
+      "completion_tokens": 25,
+      "est_cost_usd": 0.000242
+    }
+  ],
+  "gates": {
+    "recall@5": {
+      "value": 1.0,
+      "threshold": ">= 0.8",
+      "pass": true
+    },
+    "mrr": {
+      "value": 1.0,
+      "threshold": ">= 0.6",
+      "pass": true
+    },
+    "false_accept_rate": {
+      "value": null,
+      "threshold": "<= 0.1",
+      "pass": false
+    },
+    "copy_rate": {
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "pass": true
+    },
+    "figure_accuracy": {
+      "value": 0.875,
+      "threshold": ">= 0.8",
+      "pass": true
+    }
+  }
+}

@@ -22,8 +22,9 @@ from finrag.tools import build_guard
 from finrag.tracing import NULL, Tracer
 
 # Keys pinned empty: the developer's .env must never turn a test into a live call.
+# Pinned, not the default: the fake generation below is llama-3b's.
 S = Settings(sec_user_agent="x y@z", min_score=0.55, gpu="L4", langfuse_public_key="",
-             langfuse_secret_key="")
+             langfuse_secret_key="", model="llama-3b")
 GEN = ans.Generation("A single supplier in Taiwan [1].",
                      models.Usage("llama-3b", 900, 40, 4.5, 1), "stop", "Item 1A says...")
 

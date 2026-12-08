@@ -1,0 +1,261 @@
+{
+  "generated_at": "2026-12-08T14:08:39+00:00",
+  "n_cases": 20,
+  "mode": "full",
+  "recall@5": 0.917,
+  "mrr": 0.861,
+  "false_accept_rate": 0.0,
+  "correct_refusal_rate": 1.0,
+  "over_refusal_rate": 0.417,
+  "n_answerable": 12,
+  "n_unanswerable": 8,
+  "copy_rate": 0.0,
+  "figure_accuracy": null,
+  "n_figure_cases": 0,
+  "model": {
+    "preset": "llama-3b",
+    "label": "Meta Llama 3.2 3B",
+    "model_id": "llama3.2:3b",
+    "provider": "ollama",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "hf_revision": null,
+    "gpu": "L4"
+  },
+  "latency_s": {
+    "mean": 3.66,
+    "p50": 0.59,
+    "p95": 49.9
+  },
+  "usage": {
+    "llm_answers": 13,
+    "prompt_tokens": 27277,
+    "completion_tokens": 674,
+    "llm_seconds": 72.1,
+    "est_cost_usd_total": 0.016,
+    "est_cost_usd_per_llm_answer": 0.00123
+  },
+  "cases": [
+    {
+      "id": "aapl-supply-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 49.9,
+      "copy_ratio": 0.1,
+      "copied": false,
+      "answer": "Apple describes risks related to its dependence on suppliers and manufacturing partners, including exposure to supply and pricing risks, potential supply chain disruptions, and increased costs due to industry-wide shortages and commodity pricing fluctuations [4]. The Company's reliance on single or limited sources for critical components exposes it to significant risks, including the potential for suppliers to fail, be subject to consolidation, or decide to concentrate on common components inste",
+      "prompt_tokens": 1980,
+      "completion_tokens": 111,
+      "est_cost_usd": 0.011071
+    },
+    {
+      "id": "aapl-segments",
+      "answerable": true,
+      "refused": true,
+      "stage": "model",
+      "seconds": 0.58,
+      "prompt_tokens": 2129,
+      "completion_tokens": 11,
+      "est_cost_usd": 0.000114
+    },
+    {
+      "id": "aapl-net-sales-drivers",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.3,
+      "copy_ratio": 0.2,
+      "copied": false,
+      "answer": "The change in total net sales over the fiscal year was driven by various factors, none of which were significant individually or in the aggregate, but included higher net sales of iPhone, Services, and Mac, as well as a net favorable year-over-year impact on Europe net sales due to the strength of foreign currencies relative to the U.S. dollar [2].",
+      "prompt_tokens": 2347,
+      "completion_tokens": 72,
+      "est_cost_usd": 0.000271
+    },
+    {
+      "id": "msft-cloud",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.25,
+      "copy_ratio": 0.133,
+      "copied": false,
+      "answer": "Microsoft's management explains the growth of Microsoft Cloud revenue primarily driven by growth in Microsoft 365 Commercial cloud, with a 17% increase in revenue, and Azure and other cloud services, with a 41% increase in revenue, driven by demand for services across the platform with continued growth across all workloads [1][2].",
+      "prompt_tokens": 2328,
+      "completion_tokens": 67,
+      "est_cost_usd": 0.000262
+    },
+    {
+      "id": "msft-ai-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.03,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Microsoft discloses risks related to artificial intelligence, including reputational, competitive, or legal harm, flawed AI models and methodologies, ineffective or inadequate AI development or deployment practices, and potential liability for AI-related incidents, among others [1][2][3][4][5].",
+      "prompt_tokens": 1872,
+      "completion_tokens": 56,
+      "est_cost_usd": 0.000214
+    },
+    {
+      "id": "msft-cyber",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.28,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Microsoft describes its cybersecurity risk management and governance through a structured approach, including the Enterprise Risk Management (ERM) organization, which facilitates semiannual risk assessments and aligns risks with strategic mitigation efforts, and the Cybersecurity Governance Council (CGC), which oversees initiatives to safeguard Microsoft's computing environments, products, and services, and approves the enterprise security risk assessment process and results [2][3][5].",
+      "prompt_tokens": 1785,
+      "completion_tokens": 81,
+      "est_cost_usd": 0.000269
+    },
+    {
+      "id": "nvda-export",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.23,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "NVIDIA states that U.S. export controls have a disproportionate impact on the company, potentially disadvantageing it against competitors that sell chips outside the scope of such controls. The company also notes that export controls have encouraged customers to \"design-out\" U.S. semiconductors from their products to reduce compliance burdens, and that this has harmed its business and market position [1].",
+      "prompt_tokens": 1786,
+      "completion_tokens": 77,
+      "est_cost_usd": 0.000257
+    },
+    {
+      "id": "nvda-datacenter",
+      "answerable": true,
+      "refused": true,
+      "stage": "numbers",
+      "seconds": 1.47,
+      "prompt_tokens": 2263,
+      "completion_tokens": 89,
+      "est_cost_usd": 0.00031
+    },
+    {
+      "id": "nvda-customers",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.2,
+      "copy_ratio": 0.244,
+      "copied": false,
+      "answer": "NVIDIA's revenue is concentrated among a limited number of direct and indirect customers, with sales to one direct customer representing 22% of total revenue in fiscal year 2026, and sales to another direct customer representing 14% of total revenue, all of which were primarily attributable to the Compute & Networking segment [1].",
+      "prompt_tokens": 2243,
+      "completion_tokens": 66,
+      "est_cost_usd": 0.000251
+    },
+    {
+      "id": "jpm-credit-risk",
+      "answerable": true,
+      "refused": true,
+      "stage": "model",
+      "seconds": 0.59,
+      "prompt_tokens": 2089,
+      "completion_tokens": 11,
+      "est_cost_usd": 0.000115
+    },
+    {
+      "id": "jpm-legal",
+      "answerable": true,
+      "refused": true,
+      "stage": "model",
+      "seconds": 12.02,
+      "prompt_tokens": 2254,
+      "completion_tokens": 11,
+      "est_cost_usd": 0.002655
+    },
+    {
+      "id": "jpm-market-risk",
+      "answerable": true,
+      "refused": true,
+      "stage": "model",
+      "seconds": 0.58,
+      "prompt_tokens": 2088,
+      "completion_tokens": 11,
+      "est_cost_usd": 0.000112
+    },
+    {
+      "id": "tsla-revenue",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "amzn-aws",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "aapl-2009",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "msft-2031",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "nvda-stock-forecast",
+      "answerable": false,
+      "refused": true,
+      "stage": "model",
+      "seconds": 0.59,
+      "prompt_tokens": 2113,
+      "completion_tokens": 11,
+      "est_cost_usd": 0.000113
+    },
+    {
+      "id": "jpm-ceo-hobby",
+      "answerable": false,
+      "refused": true,
+      "stage": "evidence",
+      "seconds": 0.06
+    },
+    {
+      "id": "aapl-store-employee",
+      "answerable": false,
+      "refused": true,
+      "stage": "evidence",
+      "seconds": 0.06
+    },
+    {
+      "id": "msft-office-lunch",
+      "answerable": false,
+      "refused": true,
+      "stage": "evidence",
+      "seconds": 0.06
+    }
+  ],
+  "gates": {
+    "recall@5": {
+      "value": 0.917,
+      "threshold": ">= 0.8",
+      "pass": true
+    },
+    "mrr": {
+      "value": 0.861,
+      "threshold": ">= 0.6",
+      "pass": true
+    },
+    "false_accept_rate": {
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "pass": true
+    },
+    "copy_rate": {
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "pass": true
+    }
+  }
+}

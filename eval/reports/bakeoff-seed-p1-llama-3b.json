@@ -1,0 +1,270 @@
+{
+  "generated_at": "2026-12-08T13:21:15+00:00",
+  "n_cases": 20,
+  "mode": "full",
+  "recall@5": 0.917,
+  "mrr": 0.861,
+  "false_accept_rate": 0.0,
+  "correct_refusal_rate": 1.0,
+  "over_refusal_rate": 0.167,
+  "n_answerable": 12,
+  "n_unanswerable": 8,
+  "copy_rate": 0.0,
+  "figure_accuracy": null,
+  "n_figure_cases": 0,
+  "model": {
+    "preset": "llama-3b",
+    "label": "Meta Llama 3.2 3B",
+    "model_id": "llama3.2:3b",
+    "provider": "ollama",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "hf_revision": null,
+    "gpu": "L4"
+  },
+  "latency_s": {
+    "mean": 5.11,
+    "p50": 4.01,
+    "p95": 31.79
+  },
+  "usage": {
+    "llm_answers": 13,
+    "prompt_tokens": 40862,
+    "completion_tokens": 5863,
+    "llm_seconds": 101.2,
+    "est_cost_usd_total": 0.0225,
+    "est_cost_usd_per_llm_answer": 0.00173
+  },
+  "cases": [
+    {
+      "id": "aapl-supply-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 31.79,
+      "copy_ratio": 0.576,
+      "copied": false,
+      "answer": "[1] The Company relies on single-source partners in the U.S., Asia and Europe to supply and manufacture many components, and on partners primarily located in Asia for final assembly of substantially all of the Company\u2019s hardware products.\n\n[2] Global supply chains can be highly concentrated, and an escalation of geopolitical tensions, conflict or instability, particularly in regions where the Company relies on single or limited sources for critical components, such as advanced semiconductors, me",
+      "prompt_tokens": 1892,
+      "completion_tokens": 391,
+      "est_cost_usd": 0.007051
+    },
+    {
+      "id": "aapl-segments",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 7.61,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Apple's reportable segments are described as consisting of the Americas, Europe, Greater China, Japan, and Rest of Asia Pacific, with each segment managed separately to align with the location of customers and distribution partners and unique market dynamics. The main product categories include iPhones, Macs, iPads, wearables, home products, and accessories, with specific product lines such as iPhone Duo, iPhone 18 Pro, MacBook Neo, and AirPods Max. The Company's products and services are sold t",
+      "prompt_tokens": 4127,
+      "completion_tokens": 674,
+      "est_cost_usd": 0.001678
+    },
+    {
+      "id": "aapl-net-sales-drivers",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.64,
+      "copy_ratio": 0.099,
+      "copied": false,
+      "answer": "The change in total net sales over the fiscal year was driven by various factors, with a net favorable year-over-year impact on Europe net sales due to the strength in foreign currencies relative to the U.S. dollar [2]. Additionally, Americas net sales increased due to higher net sales of iPhone, Services, and Mac [2]. The overall change in total net sales was 15% for 2026 compared to 2025, and 6% for 2025 compared to 2024 [1].",
+      "prompt_tokens": 4563,
+      "completion_tokens": 200,
+      "est_cost_usd": 0.00057
+    },
+    {
+      "id": "msft-cloud",
+      "answerable": true,
+      "refused": true,
+      "stage": "numbers",
+      "seconds": 6.17,
+      "prompt_tokens": 4525,
+      "completion_tokens": 531,
+      "est_cost_usd": 0.001358
+    },
+    {
+      "id": "msft-ai-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 4.01,
+      "copy_ratio": 0.211,
+      "copied": false,
+      "answer": "Microsoft discloses the following risks related to artificial intelligence:\n\n1. Reputational, competitive, or legal harm due to flawed AI models, biased or inaccurate information, or ineffective AI development or deployment practices. [1]\n2. Incidents that impair the acceptance of AI solutions, cause harm to individuals, customers, or society, or result in products and services not working as intended. [1]\n3. Legal liability, regulatory action, litigation, brand, reputational, or competitive har",
+      "prompt_tokens": 1784,
+      "completion_tokens": 346,
+      "est_cost_usd": 0.00088
+    },
+    {
+      "id": "msft-cyber",
+      "answerable": true,
+      "refused": true,
+      "stage": "model",
+      "seconds": 11.31,
+      "prompt_tokens": 1697,
+      "completion_tokens": 1024,
+      "est_cost_usd": 0.002501
+    },
+    {
+      "id": "nvda-export",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 10.91,
+      "copy_ratio": 0.048,
+      "copied": false,
+      "answer": "U.S. export controls may have a greater impact on NVIDIA's ability to compete in markets subject to those controls, with a substantial portion of its products being warehoused in and distributed from Hong Kong [1]. Export controls may disrupt NVIDIA's supply and distribution chain, negatively impacting demand for its products, particularly in markets outside China, such as Europe, Latin America, and Southeast Asia [2]. The USG has also imposed worldwide export controls impacting NVIDIA's product",
+      "prompt_tokens": 3441,
+      "completion_tokens": 986,
+      "est_cost_usd": 0.002409
+    },
+    {
+      "id": "nvda-datacenter",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.53,
+      "copy_ratio": 0.6,
+      "copied": false,
+      "answer": "The year-over-year increase in Data Center revenue was driven by the major platform shifts \u2013 accelerated computing and AI, with revenue from Data Center computing growing 59% driven by demand for our Blackwell computing platform. Revenue from Data Center networking grew 142% driven by the introduction and continued ramp of NVLink compute fabric for GB200 and GB300 systems and the growth of Ethernet and InfiniBand platforms.",
+      "prompt_tokens": 4395,
+      "completion_tokens": 196,
+      "est_cost_usd": 0.000547
+    },
+    {
+      "id": "nvda-customers",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 4.36,
+      "copy_ratio": 0.535,
+      "copied": false,
+      "answer": "[1] Direct Customers \u2013 For fiscal year 2026, sales to one direct customer represented 22% of total revenue and sales to another direct customer represented 14% of total revenue, all of which were primarily attributable to the Compute & Networking segment. For fiscal year 2025, sales to one direct customer represented 12% of total revenue and sales to two direct customers each represented 11% of total revenue, all of which were primarily attributable to the Compute & Networking segment. For fisca",
+      "prompt_tokens": 2155,
+      "completion_tokens": 369,
+      "est_cost_usd": 0.000957
+    },
+    {
+      "id": "jpm-credit-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 4.73,
+      "copy_ratio": 0.141,
+      "copied": false,
+      "answer": "JPMorgan Chase describes credit risk as the risk associated with the default or change in credit profile of a client, counterparty, or customer, with a total credit portfolio of $110 billion [1]. The Firm is exposed to credit risk through its consumer businesses, with a focus on home lending, credit card, auto, and business banking businesses, and through its wholesale businesses, with a focus on underwriting, lending, market-making, and hedging activities [2]. The Firm's credit risk management ",
+      "prompt_tokens": 4047,
+      "completion_tokens": 404,
+      "est_cost_usd": 0.001038
+    },
+    {
+      "id": "jpm-legal",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 9.45,
+      "copy_ratio": 0.306,
+      "copied": false,
+      "answer": "Here are the answers to the question based on the provided SEC filings:\n\n[1] The Firm is a defendant in a shareholder derivative action purporting to act on behalf of the Firm, relating to historical trading practices by former employees in the precious metals and U.S. treasuries markets and related conduct.\n\n[3] The Firm and its subsidiaries and affiliates are defendants or respondents in numerous evolving legal proceedings, including private proceedings, public proceedings, government investig",
+      "prompt_tokens": 2166,
+      "completion_tokens": 213,
+      "est_cost_usd": 0.002087
+    },
+    {
+      "id": "jpm-market-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 5.98,
+      "copy_ratio": 0.208,
+      "copied": false,
+      "answer": "JPMorgan Chase measures market risk using Value-at-Risk (VaR), a statistical risk measure, with a one-day holding period and an expected tail-loss methodology which approximates a 95% confidence level [1]. The firm's Risk Management VaR is calculated using historical simulation based on data for the previous 12 months [1]. The firm uses various metrics, including VaR, stress testing, profit and loss drawdowns, earnings-at-risk, and economic value sensitivity, to assess market risk [2].",
+      "prompt_tokens": 4045,
+      "completion_tokens": 518,
+      "est_cost_usd": 0.001314
+    },
+    {
+      "id": "tsla-revenue",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "amzn-aws",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "aapl-2009",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "msft-2031",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "nvda-stock-forecast",
+      "answerable": false,
+      "refused": true,
+      "stage": "model",
+      "seconds": 0.52,
+      "prompt_tokens": 2025,
+      "completion_tokens": 11,
+      "est_cost_usd": 0.000102
+    },
+    {
+      "id": "jpm-ceo-hobby",
+      "answerable": false,
+      "refused": true,
+      "stage": "evidence",
+      "seconds": 0.05
+    },
+    {
+      "id": "aapl-store-employee",
+      "answerable": false,
+      "refused": true,
+      "stage": "evidence",
+      "seconds": 0.05
+    },
+    {
+      "id": "msft-office-lunch",
+      "answerable": false,
+      "refused": true,
+      "stage": "evidence",
+      "seconds": 0.05
+    }
+  ],
+  "gates": {
+    "recall@5": {
+      "value": 0.917,
+      "threshold": ">= 0.8",
+      "pass": true
+    },
+    "mrr": {
+      "value": 0.861,
+      "threshold": ">= 0.6",
+      "pass": true
+    },
+    "false_accept_rate": {
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "pass": true
+    },
+    "copy_rate": {
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "pass": true
+    }
+  }
+}

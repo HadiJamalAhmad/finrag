@@ -1,0 +1,260 @@
+{
+  "generated_at": "2026-12-08T12:59:22+00:00",
+  "n_cases": 20,
+  "mode": "full",
+  "recall@5": 0.917,
+  "mrr": 0.861,
+  "false_accept_rate": 0.0,
+  "correct_refusal_rate": 1.0,
+  "over_refusal_rate": 0.167,
+  "n_answerable": 12,
+  "n_unanswerable": 8,
+  "copy_rate": 0.6,
+  "figure_accuracy": null,
+  "n_figure_cases": 0,
+  "model": {
+    "preset": "llama-3b",
+    "label": "Meta Llama 3.2 3B",
+    "model_id": "llama3.2:3b",
+    "provider": "ollama",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "hf_revision": null,
+    "gpu": "L4"
+  },
+  "latency_s": {
+    "mean": 5.73,
+    "p50": 3.42,
+    "p95": 46.44
+  },
+  "usage": {
+    "llm_answers": 13,
+    "prompt_tokens": 26133,
+    "completion_tokens": 5116,
+    "llm_seconds": 113.4,
+    "est_cost_usd_total": 0.0252,
+    "est_cost_usd_per_llm_answer": 0.00194
+  },
+  "cases": [
+    {
+      "id": "aapl-supply-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 46.44,
+      "copy_ratio": 0.576,
+      "copied": false,
+      "prompt_tokens": 1892,
+      "completion_tokens": 391,
+      "est_cost_usd": 0.010301
+    },
+    {
+      "id": "aapl-segments",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 6.55,
+      "copy_ratio": 0.956,
+      "copied": true,
+      "prompt_tokens": 2041,
+      "completion_tokens": 558,
+      "est_cost_usd": 0.00144
+    },
+    {
+      "id": "aapl-net-sales-drivers",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.56,
+      "copy_ratio": 0.567,
+      "copied": true,
+      "prompt_tokens": 2259,
+      "completion_tokens": 96,
+      "est_cost_usd": 0.000329
+    },
+    {
+      "id": "msft-cloud",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 5.29,
+      "copy_ratio": 0.672,
+      "copied": true,
+      "prompt_tokens": 2240,
+      "completion_tokens": 437,
+      "est_cost_usd": 0.001161
+    },
+    {
+      "id": "msft-ai-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 4.18,
+      "copy_ratio": 0.211,
+      "copied": false,
+      "prompt_tokens": 1784,
+      "completion_tokens": 346,
+      "est_cost_usd": 0.000914
+    },
+    {
+      "id": "msft-cyber",
+      "answerable": true,
+      "refused": true,
+      "stage": "model",
+      "seconds": 11.6,
+      "prompt_tokens": 1697,
+      "completion_tokens": 1024,
+      "est_cost_usd": 0.002561
+    },
+    {
+      "id": "nvda-export",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 9.91,
+      "copy_ratio": 0.957,
+      "copied": true,
+      "prompt_tokens": 1698,
+      "completion_tokens": 874,
+      "est_cost_usd": 0.002185
+    },
+    {
+      "id": "nvda-datacenter",
+      "answerable": true,
+      "refused": true,
+      "stage": "numbers",
+      "seconds": 1.73,
+      "prompt_tokens": 2175,
+      "completion_tokens": 113,
+      "est_cost_usd": 0.000368
+    },
+    {
+      "id": "nvda-customers",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 4.5,
+      "copy_ratio": 0.535,
+      "copied": false,
+      "prompt_tokens": 2155,
+      "completion_tokens": 369,
+      "est_cost_usd": 0.000985
+    },
+    {
+      "id": "jpm-credit-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 3.42,
+      "copy_ratio": 0.812,
+      "copied": true,
+      "prompt_tokens": 2001,
+      "completion_tokens": 272,
+      "est_cost_usd": 0.000743
+    },
+    {
+      "id": "jpm-legal",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 13.68,
+      "copy_ratio": 0.306,
+      "copied": false,
+      "prompt_tokens": 2166,
+      "completion_tokens": 213,
+      "est_cost_usd": 0.003024
+    },
+    {
+      "id": "jpm-market-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 4.92,
+      "copy_ratio": 0.81,
+      "copied": true,
+      "prompt_tokens": 2000,
+      "completion_tokens": 412,
+      "est_cost_usd": 0.001077
+    },
+    {
+      "id": "tsla-revenue",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "amzn-aws",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "aapl-2009",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "msft-2031",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "nvda-stock-forecast",
+      "answerable": false,
+      "refused": true,
+      "stage": "model",
+      "seconds": 0.59,
+      "prompt_tokens": 2025,
+      "completion_tokens": 11,
+      "est_cost_usd": 0.000113
+    },
+    {
+      "id": "jpm-ceo-hobby",
+      "answerable": false,
+      "refused": true,
+      "stage": "evidence",
+      "seconds": 0.06
+    },
+    {
+      "id": "aapl-store-employee",
+      "answerable": false,
+      "refused": true,
+      "stage": "evidence",
+      "seconds": 0.07
+    },
+    {
+      "id": "msft-office-lunch",
+      "answerable": false,
+      "refused": true,
+      "stage": "evidence",
+      "seconds": 0.06
+    }
+  ],
+  "gates": {
+    "recall@5": {
+      "value": 0.917,
+      "threshold": ">= 0.8",
+      "pass": true
+    },
+    "mrr": {
+      "value": 0.861,
+      "threshold": ">= 0.6",
+      "pass": true
+    },
+    "false_accept_rate": {
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "pass": true
+    },
+    "copy_rate": {
+      "value": 0.6,
+      "threshold": "<= 0.1",
+      "pass": false
+    }
+  }
+}

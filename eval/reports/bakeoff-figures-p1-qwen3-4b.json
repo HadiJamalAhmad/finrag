@@ -1,0 +1,175 @@
+{
+  "generated_at": "2026-12-08T13:18:39+00:00",
+  "n_cases": 8,
+  "mode": "full",
+  "recall@5": 1.0,
+  "mrr": 1.0,
+  "false_accept_rate": null,
+  "correct_refusal_rate": null,
+  "over_refusal_rate": 0.125,
+  "n_answerable": 8,
+  "n_unanswerable": 0,
+  "copy_rate": 0.0,
+  "figure_accuracy": 0.875,
+  "n_figure_cases": 8,
+  "model": {
+    "preset": "qwen3-4b",
+    "label": "Alibaba Qwen3 4B",
+    "model_id": "qwen3:4b",
+    "provider": "ollama",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "hf_revision": null,
+    "gpu": "L4"
+  },
+  "latency_s": {
+    "mean": 51.69,
+    "p50": 56.51,
+    "p95": 88.54
+  },
+  "usage": {
+    "llm_answers": 8,
+    "prompt_tokens": 24684,
+    "completion_tokens": 24696,
+    "llm_seconds": 413.0,
+    "est_cost_usd_total": 0.0918,
+    "est_cost_usd_per_llm_answer": 0.01147
+  },
+  "cases": [
+    {
+      "id": "aapl-net-sales-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 65.17,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "478,834 million [2][3]",
+      "figure_ok": true,
+      "prompt_tokens": 3175,
+      "completion_tokens": 2538,
+      "est_cost_usd": 0.01447
+    },
+    {
+      "id": "aapl-net-income-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 55.73,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Apple's net income in fiscal 2026 was $132,175 million [4].",
+      "figure_ok": true,
+      "prompt_tokens": 3251,
+      "completion_tokens": 3584,
+      "est_cost_usd": 0.012371
+    },
+    {
+      "id": "msft-revenue-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 26.57,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Microsoft's total revenue in fiscal year 2026 was $331,839 million [1].",
+      "figure_ok": true,
+      "prompt_tokens": 3429,
+      "completion_tokens": 1713,
+      "est_cost_usd": 0.005893
+    },
+    {
+      "id": "msft-net-income-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 27.37,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "133,749 million [4]",
+      "figure_ok": true,
+      "prompt_tokens": 3490,
+      "completion_tokens": 1767,
+      "est_cost_usd": 0.006071
+    },
+    {
+      "id": "nvda-revenue-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 56.51,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "$215,938 million [1]",
+      "figure_ok": true,
+      "prompt_tokens": 3018,
+      "completion_tokens": 3618,
+      "est_cost_usd": 0.012545
+    },
+    {
+      "id": "nvda-datacenter-2026",
+      "answerable": true,
+      "refused": true,
+      "stage": "model",
+      "seconds": 82.17,
+      "figure_ok": false,
+      "prompt_tokens": 2912,
+      "completion_tokens": 5156,
+      "est_cost_usd": 0.018246
+    },
+    {
+      "id": "jpm-net-income-2025",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 11.43,
+      "copy_ratio": 0.938,
+      "copied": false,
+      "answer": "JPMorganChase reported net income of $57.0 billion for 2025, down 2%, earnings per share of $20.02, ROE of 17% and ROTCE of 20% [1]",
+      "figure_ok": true,
+      "prompt_tokens": 2751,
+      "completion_tokens": 738,
+      "est_cost_usd": 0.002527
+    },
+    {
+      "id": "jpm-net-revenue-2025",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 88.54,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "JPMorgan Chase's total net revenue in 2025 was $182.4 billion [3].",
+      "figure_ok": true,
+      "prompt_tokens": 2658,
+      "completion_tokens": 5582,
+      "est_cost_usd": 0.019661
+    }
+  ],
+  "gates": {
+    "recall@5": {
+      "value": 1.0,
+      "threshold": ">= 0.8",
+      "pass": true
+    },
+    "mrr": {
+      "value": 1.0,
+      "threshold": ">= 0.6",
+      "pass": true
+    },
+    "false_accept_rate": {
+      "value": null,
+      "threshold": "<= 0.1",
+      "pass": false
+    },
+    "copy_rate": {
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "pass": true
+    },
+    "figure_accuracy": {
+      "value": 0.875,
+      "threshold": ">= 0.8",
+      "pass": true
+    }
+  }
+}
