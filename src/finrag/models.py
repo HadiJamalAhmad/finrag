@@ -157,8 +157,9 @@ SELF_HOSTED = ("ollama", "vllm")
 OLLAMA_MODELS = [n for n, p in MODEL_REGISTRY.items() if p.provider == "ollama"]
 # The default answers the public site. mistral-24b since 2026-12-08: no copied answer,
 # 0 of 12 answerable seed questions refused, 7 of 8 figures; llama-3b, with the same
-# prompt v3: 3 of 12 refused, 6 of 8 (README, "A defect found while filming"). The one place the default is written:
-# config.py, deploy/modal_app.py and web/index.html follow it (tests/test_default_model.py).
+# prompt v3: 3 of 12 refused, 6 of 8 (README, "A defect found while filming").
+# The one place the default is written: config.py, deploy/modal_app.py and
+# web/index.html follow it (tests/test_default_model.py).
 DEFAULT_MODEL = "mistral-24b"
 
 # Modal list prices in USD per GPU-hour, read on 2026-11-09 (modal.com/pricing).
