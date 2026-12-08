@@ -29,8 +29,24 @@ class ProviderNotConfigured(RuntimeError):
     """The preset is hosted and its vendor key is not set."""
 
 
+def available(preset: ModelPreset, settings) -> bool:
+    """Can *preset* run with these settings? GET /models shows it; the contract tests
+    (tests/test_model_contract.py) check it agrees with what a call actually does."""
+    if preset.provider == "ollama":
+        return True  # OLLAMA_URL always has a default; a down server is an error, not config
+    try:
+        api_key(preset, settings)
+    except ProviderNotConfigured:
+        return False
+    return True
+
+
 def api_key(preset: ModelPreset, settings) -> str:
     if preset.provider == "vllm":
+        # Without a server address the call would go to "/chat/completions" and fail with
+        # an obscure URL error: name the missing variable instead, like the vendor keys.
+        if not settings.vllm_url:
+            raise ProviderNotConfigured(f"model {preset.name!r} needs VLLM_URL")
         # Our own server: a key only if it was started with --api-key. vLLM ignores the
         # header otherwise, so a placeholder keeps the request shape identical.
         return settings.vllm_api_key or "EMPTY"

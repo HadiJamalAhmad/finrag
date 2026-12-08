@@ -29,6 +29,7 @@ from finrag.answer import answer
 from finrag.cli import _scope
 from finrag.config import get_settings
 from finrag.models import MODEL_REGISTRY
+from finrag.providers import available
 
 
 @asynccontextmanager
@@ -179,13 +180,8 @@ def models() -> dict:
     s = get_settings()
     return {"default": s.model, "models": [
         {"name": p.name, "label": p.label, "model_id": p.model_id, "digest": p.digest,
-         "provider": p.provider, "available": _available(p, s)}
+         "provider": p.provider, "available": available(p, s)}
         for p in MODEL_REGISTRY.values()]}
-
-
-def _available(p, s) -> bool:
-    return {"ollama": True, "vllm": bool(s.vllm_url), "openai": bool(s.openai_api_key),
-            "anthropic": bool(s.anthropic_api_key)}[p.provider]
 
 
 def _settings_for(q: Query):

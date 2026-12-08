@@ -304,8 +304,14 @@ def from_settings(settings: Settings, store, sc: scope.Scope, max_calls: int = 6
                         settings.data_dir / "facts")
     guard = build_guard(store, load, ciks, settings.top_k, settings.min_score, max_calls,
                         groups)
+    return guard, chat_model_for(settings)
+
+
+def chat_model_for(settings: Settings) -> ChatModel:
+    """The one place a preset becomes the agent's chat model, whatever its provider.
+    A hosted preset without its key raises ProviderNotConfigured (503 in the API)."""
     if settings.preset.provider != "ollama":
         from finrag.providers import chat_model
 
-        return guard, chat_model(settings.preset, settings)
-    return guard, OllamaChat(settings.ollama_url, settings.preset)
+        return chat_model(settings.preset, settings)
+    return OllamaChat(settings.ollama_url, settings.preset)
