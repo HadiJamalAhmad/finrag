@@ -1,0 +1,332 @@
+{
+  "series": "prompt v3 + one retry on a copied answer (p3)",
+  "repo": "https://github.com/HadiJamalAhmad/finrag/blob/main/",
+  "retrieval": {
+    "seed": {
+      "recall_at_5": {
+        "k": 11,
+        "n": 12,
+        "ci95": [
+          0.646,
+          0.985
+        ]
+      },
+      "mrr": 0.861,
+      "report": "eval/reports/bakeoff-seed-p3-mistral-24b.json"
+    },
+    "figures": {
+      "recall_at_5": {
+        "k": 8,
+        "n": 8,
+        "ci95": [
+          0.676,
+          1.0
+        ]
+      },
+      "mrr": 1.0,
+      "report": "eval/reports/bakeoff-figures-p3-mistral-24b.json"
+    }
+  },
+  "models": [
+    {
+      "name": "mistral-24b",
+      "label": "Mistral Small 3.2 24B",
+      "where": "L4 GPU (Modal)",
+      "open": true,
+      "default": true,
+      "wrong_answers_on_traps": {
+        "k": 0,
+        "n": 8,
+        "ci95": [
+          0.0,
+          0.324
+        ]
+      },
+      "over_refusals": {
+        "k": 0,
+        "n": 12,
+        "ci95": [
+          0.0,
+          0.243
+        ]
+      },
+      "figures_right": {
+        "k": 7,
+        "n": 8,
+        "ci95": [
+          0.529,
+          0.978
+        ]
+      },
+      "copies": {
+        "k": 0,
+        "n": 19,
+        "ci95": [
+          0.0,
+          0.168
+        ]
+      },
+      "latency_s": {
+        "p50": 8.46,
+        "p95": 53.71
+      },
+      "cost_usd_per_answer": 0.00275,
+      "measured_at": "2026-12-08T14:50:15+00:00",
+      "reports": [
+        "eval/reports/bakeoff-seed-p3-mistral-24b.json",
+        "eval/reports/bakeoff-figures-p3-mistral-24b.json"
+      ]
+    },
+    {
+      "name": "qwen3-8b",
+      "label": "Alibaba Qwen3 8B",
+      "where": "L4 GPU (Modal)",
+      "open": true,
+      "default": false,
+      "wrong_answers_on_traps": {
+        "k": 0,
+        "n": 8,
+        "ci95": [
+          0.0,
+          0.324
+        ]
+      },
+      "over_refusals": {
+        "k": 0,
+        "n": 12,
+        "ci95": [
+          0.0,
+          0.243
+        ]
+      },
+      "figures_right": {
+        "k": 7,
+        "n": 8,
+        "ci95": [
+          0.529,
+          0.978
+        ]
+      },
+      "copies": {
+        "k": 0,
+        "n": 19,
+        "ci95": [
+          0.0,
+          0.168
+        ]
+      },
+      "latency_s": {
+        "p50": 11.36,
+        "p95": 71.94
+      },
+      "cost_usd_per_answer": 0.00379,
+      "measured_at": "2026-12-08T14:51:04+00:00",
+      "reports": [
+        "eval/reports/bakeoff-seed-p3-qwen3-8b.json",
+        "eval/reports/bakeoff-figures-p3-qwen3-8b.json"
+      ]
+    },
+    {
+      "name": "llama-3b",
+      "label": "Meta Llama 3.2 3B",
+      "where": "L4 GPU (Modal)",
+      "open": true,
+      "default": false,
+      "wrong_answers_on_traps": {
+        "k": 0,
+        "n": 8,
+        "ci95": [
+          0.0,
+          0.324
+        ]
+      },
+      "over_refusals": {
+        "k": 3,
+        "n": 12,
+        "ci95": [
+          0.089,
+          0.532
+        ]
+      },
+      "figures_right": {
+        "k": 6,
+        "n": 8,
+        "ci95": [
+          0.409,
+          0.929
+        ]
+      },
+      "copies": {
+        "k": 0,
+        "n": 16,
+        "ci95": [
+          0.0,
+          0.194
+        ]
+      },
+      "latency_s": {
+        "p50": 1.2,
+        "p95": 49.35
+      },
+      "cost_usd_per_answer": 0.00145,
+      "measured_at": "2026-12-08T14:40:43+00:00",
+      "reports": [
+        "eval/reports/bakeoff-seed-p3-llama-3b.json",
+        "eval/reports/bakeoff-figures-p3-llama-3b.json"
+      ]
+    },
+    {
+      "name": "qwen3-4b",
+      "label": "Alibaba Qwen3 4B",
+      "where": "A10G GPU (Modal)",
+      "open": true,
+      "default": false,
+      "wrong_answers_on_traps": {
+        "k": 0,
+        "n": 8,
+        "ci95": [
+          0.0,
+          0.324
+        ]
+      },
+      "over_refusals": {
+        "k": 1,
+        "n": 12,
+        "ci95": [
+          0.015,
+          0.354
+        ]
+      },
+      "figures_right": {
+        "k": 6,
+        "n": 8,
+        "ci95": [
+          0.409,
+          0.929
+        ]
+      },
+      "copies": {
+        "k": 0,
+        "n": 17,
+        "ci95": [
+          0.0,
+          0.184
+        ]
+      },
+      "latency_s": {
+        "p50": 9.91,
+        "p95": 86.56
+      },
+      "cost_usd_per_answer": 0.00813,
+      "measured_at": "2026-12-08T14:52:45+00:00",
+      "reports": [
+        "eval/reports/bakeoff-seed-p3-qwen3-4b.json",
+        "eval/reports/bakeoff-figures-p3-qwen3-4b.json"
+      ]
+    },
+    {
+      "name": "gpt-luna",
+      "label": "OpenAI GPT-6 Luna",
+      "where": "vendor API",
+      "open": false,
+      "default": false,
+      "wrong_answers_on_traps": {
+        "k": 0,
+        "n": 8,
+        "ci95": [
+          0.0,
+          0.324
+        ]
+      },
+      "over_refusals": {
+        "k": 0,
+        "n": 12,
+        "ci95": [
+          0.0,
+          0.243
+        ]
+      },
+      "figures_right": {
+        "k": 7,
+        "n": 8,
+        "ci95": [
+          0.529,
+          0.978
+        ]
+      },
+      "copies": {
+        "k": 0,
+        "n": 19,
+        "ci95": [
+          0.0,
+          0.168
+        ]
+      },
+      "latency_s": {
+        "p50": 1.82,
+        "p95": 14.27
+      },
+      "cost_usd_per_answer": 0.00023,
+      "measured_at": "2026-12-08T14:46:58+00:00",
+      "reports": [
+        "eval/reports/bakeoff-seed-p3-gpt-luna.json",
+        "eval/reports/bakeoff-figures-p3-gpt-luna.json"
+      ]
+    },
+    {
+      "name": "claude-haiku",
+      "label": "Anthropic Claude Haiku 5.5",
+      "where": "vendor API",
+      "open": false,
+      "default": false,
+      "wrong_answers_on_traps": {
+        "k": 0,
+        "n": 8,
+        "ci95": [
+          0.0,
+          0.324
+        ]
+      },
+      "over_refusals": {
+        "k": 0,
+        "n": 12,
+        "ci95": [
+          0.0,
+          0.243
+        ]
+      },
+      "figures_right": {
+        "k": 7,
+        "n": 8,
+        "ci95": [
+          0.529,
+          0.978
+        ]
+      },
+      "copies": {
+        "k": 0,
+        "n": 19,
+        "ci95": [
+          0.0,
+          0.168
+        ]
+      },
+      "latency_s": {
+        "p50": 2.41,
+        "p95": 4.01
+      },
+      "cost_usd_per_answer": 0.00059,
+      "measured_at": "2026-12-08T14:46:56+00:00",
+      "reports": [
+        "eval/reports/bakeoff-seed-p3-claude-haiku.json",
+        "eval/reports/bakeoff-figures-p3-claude-haiku.json"
+      ]
+    }
+  ],
+  "limits": [
+    "Small suites: 12 answerable questions, 8 that must be refused, 8 headline figures. The intervals show how little 8 cases can prove.",
+    "Recall@5 and MRR count a hit when a retrieved passage comes from the right filing section (eval gold is ticker, form and section, so the suite survives re-chunking). That is why recall is 8/8 on the figures suite while every model misses NVIDIA's Data Center revenue: the right section is found, not the revenue-by-market table.",
+    "The questions were written while building the system: these are development numbers. A held-out suite, written before any run, is the next measurement.",
+    "Latency is measured with a GPU that sleeps when idle, so p95 includes model loads."
+  ]
+}

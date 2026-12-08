@@ -565,6 +565,14 @@ the corpus, a year not covered, a forecast, and a detail no filing contains.
 Gates, written before the first run: recall@5 ≥ 0.80, MRR ≥ 0.60, false accept rate ≤ 0.10.
 `finrag eval` exits non-zero when a gate fails.
 
+**The public page's scorecard** ("Measured, not claimed") is generated, never typed:
+`uv run python -m finrag.scorecard` reads the deployed series' reports
+(`eval/reports/bakeoff-{seed,figures}-p3-*.json`) and writes `web/metrics.json`. Every
+figure is a count (k/n) with its 95 % Wilson interval and a link to its report, because on
+8 cases "0 errors" still allows an error rate up to about 32 %. `tests/test_scorecard.py`
+fails CI when the page's file and the reports disagree. The known limits are shown with
+the numbers, the section-level recall among them.
+
 ## Status (2026-11-09): agent mode
 
 Added: `agent.py` (LangGraph), `tools.py` (three tools + ToolGuard), SEC XBRL facts in
