@@ -35,7 +35,7 @@ class Answer:
     question: str
     answer: str
     refused: bool
-    stage: str  # which step decided: scope | evidence | model | numbers | answered
+    stage: str  # which step decided: scope | evidence | model | numbers | form | answered
     reason: str
     sources: list[dict] = field(default_factory=list)
     ungrounded_numbers: list[str] = field(default_factory=list)
@@ -200,8 +200,37 @@ def _answer(question: str, sc: scope.Scope, store, settings: Settings, llm, obs,
                       f"best score {shown} < {settings.min_score}", sources)
 
     prompt = build_prompt(question, hits, settings.domain)
+    text, use, done = _generate(prompt, settings, llm, obs, "generate-answer")
+    a = _judge(question, text, done, use, hits, sources, refusal, settings, obs)
+    if not a.copied:
+        return a
+    # A pasted excerpt passes the figures check (form.py). One retry with an explicit
+    # instruction, then refuse: refusing at once would also refuse a correct figure.
+    retry = _retry_prompt(prompt, settings.domain)
+    text, use2, done = _generate(retry, settings, llm, obs, "regenerate-answer")
+    total = use + use2 if use and use2 else (use or use2)
+    return _judge(question, text, done, total, hits, sources, refusal, settings, obs)
+
+
+RETRY = ("Your previous answer reproduced the excerpts. Answer the question in one to "
+         "three sentences of your own, quoting only the figures you need, each sentence "
+         "with its excerpt number like [1]. Do not reproduce the excerpts or their headers.")
+RETRY_DOCS = ("Votre réponse précédente recopiait les extraits. Répondez en une à trois "
+              "phrases, avec vos propres mots, chaque phrase citée comme [1]. Ne recopiez "
+              "ni les extraits ni leurs en-têtes.")
+
+
+def _retry_prompt(prompt: str, domain: str) -> str:
+    note = RETRY_DOCS if domain == "documents" else RETRY
+    # The note goes just before the final "Answer:" line, so the prompt still ends there.
+    head, sep, tail = prompt.rpartition("\n")
+    return f"{head}\n{note}{sep}{tail}" if sep else f"{prompt}\n{note}"
+
+
+def _generate(prompt: str, settings: Settings, llm, obs, name: str):
+    """One model call, traced. Returns (text, Usage or None, done_reason)."""
     preset = settings.preset
-    with obs.child("generate-answer", "generation", model=preset.model_id,
+    with obs.child(name, "generation", model=preset.model_id,
                    model_parameters=model_parameters(preset),
                    input=[{"role": "user", "content": prompt}]) as gen:
         out = llm(prompt, settings)
@@ -215,6 +244,14 @@ def _answer(question: str, sc: scope.Scope, store, settings: Settings, llm, obs,
                              "pricing": usage and usage["pricing"],
                              "llm_seconds": usage and usage["llm_seconds"]},
                    **_usage_fields(usage))
+    return text, use, done
+
+
+def _judge(question: str, text: str, done, use, hits, sources, refusal: str,
+           settings: Settings, obs) -> Answer:
+    """Every check on one model output, in order: finished, not a refusal, an answer and
+    not a copy of the excerpts, figures in the cited text."""
+    usage = use.as_dict(settings.gpu) if use else None
     problem = unfinished(text, done)
     if problem:  # cut at the cap, empty, or reasoning that never ended: not an answer
         return Answer(question, refusal, True, "model", problem, sources, usage=usage)
@@ -222,6 +259,17 @@ def _answer(question: str, sc: scope.Scope, store, settings: Settings, llm, obs,
         return Answer(question, refusal, True, "model", "the model found no answer", sources,
                       usage=usage)
 
+    # Form first: a pasted excerpt is not an answer, whatever its figures. Its copied
+    # header (a filing date) would otherwise fail the figures check and skip the retry.
+    with obs.child("check-form", "guardrail", input=text) as sp:
+        shape = form.check(text, [p["text"] for _, p in hits])
+        sp.update(output={"copy_ratio": shape.copy_ratio, "echoed_header": shape.echoed_header,
+                          "copied": shape.copied})
+        if shape.copied:
+            sp.warn("the answer copies the excerpts")
+    if shape.copied:
+        return Answer(question, refusal, True, "form", "the answer copied the excerpts",
+                      sources, usage=usage, copy_ratio=shape.copy_ratio, copied=True)
     with obs.child("check-figures", "guardrail", input=text) as sp:
         cited = cited_indices(text, len(hits)) or list(range(1, len(hits) + 1))
         check = grounding.check(text, [hits[i - 1][1]["text"] for i in cited])
@@ -233,7 +281,6 @@ def _answer(question: str, sc: scope.Scope, store, settings: Settings, llm, obs,
         return Answer(question, refusal, True, "numbers",
                       "figures not found in the cited filings", sources, check.ungrounded,
                       usage=usage)
-    shape = form.check(text, [p["text"] for _, p in hits])
     return Answer(question, text, False, "answered", "ok",
                   [s for s in sources if s["n"] in cited], usage=usage,
                   copy_ratio=shape.copy_ratio, copied=shape.copied)

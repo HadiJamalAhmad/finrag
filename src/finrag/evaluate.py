@@ -7,9 +7,10 @@ Suite format (one JSON object per line):
   {"id": "...", "question": "...", "answerable": true, "gold": {...},
    "must_contain": ["478,834", "478.8 billion"]}   # the figure a correct answer states
 
-Answer form (form.py), on every answer the model gave: copy_rate is the share that are a
-pasted excerpt rather than an answer. figure_accuracy: the share of must_contain cases
-answered with the expected figure (a refusal counts as a miss).
+Answer form (form.py), on every answer the model gave: copy_rate is the share that were
+still a pasted excerpt after the one retry (refused at stage "form", never shown).
+figure_accuracy: the share of must_contain cases answered with the expected figure (a
+refusal counts as a miss).
 
 Thresholds are written down BEFORE the first run and never relaxed to pass:
 a red number is a finding, and it is reported as one.
@@ -68,8 +69,10 @@ def run(suite: list[dict], sc, store, settings, llm=None, with_llm: bool = True,
                                    comment=f"case {case['id']}: {stage}")
             seconds.append(dt)
             extra = {"seconds": round(dt, 2)}
-            if not refused:
+            if a.copied is not None:  # the model answered: its form was measured
                 extra |= {"copy_ratio": a.copy_ratio, "copied": a.copied}
+            if not refused:  # what a reviewer reads to judge the case
+                extra["answer"] = a.answer[:500]
             if case.get("must_contain"):
                 extra["figure_ok"] = (not refused) and form.contains_figure(
                     a.answer, case["must_contain"])

@@ -99,7 +99,7 @@ def test_an_answer_is_one_trace_typed_stage_by_stage(sc):
     assert [(s.name, attr(s, "observation.type")) for s in children] == [
         ("check-scope", "guardrail"), ("retrieve-passages", "retriever"),
         ("check-evidence", "guardrail"), ("generate-answer", "generation"),
-        ("check-figures", "guardrail")]
+        ("check-form", "guardrail"), ("check-figures", "guardrail")]
     assert attr(root, "observation.type") == "chain"
     assert attr(root, "observation.input") == "Who supplies Acme?"
     # The root shows the answer at a glance; the stage is metadata (and a score).
