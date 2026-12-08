@@ -155,9 +155,9 @@ MODEL_REGISTRY: dict[str, ModelPreset] = {
 SELF_HOSTED = ("ollama", "vllm")
 # The presets on our own GPU (the image pulls them; the bake-off's default set).
 OLLAMA_MODELS = [n for n, p in MODEL_REGISTRY.items() if p.provider == "ollama"]
-# The default answers the public site. mistral-24b since 2026-12-08: with prompt v2,
-# llama-3b over-refused 5 of 12 answerable seed questions and half the figures suite
-# (README, "A defect found while filming"). The one place the default is written:
+# The default answers the public site. mistral-24b since 2026-12-08: no copied answer,
+# 0 of 12 answerable seed questions refused, 7 of 8 figures; llama-3b, with the same
+# prompt v3: 3 of 12 refused, 6 of 8 (README, "A defect found while filming"). The one place the default is written:
 # config.py, deploy/modal_app.py and web/index.html follow it (tests/test_default_model.py).
 DEFAULT_MODEL = "mistral-24b"
 
