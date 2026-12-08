@@ -48,10 +48,12 @@ ANTHROPIC_OK = {"content": [{"type": "thinking", "thinking": "let me see"},
 
 
 # ---------------------------------------------------------------- registry and cost
-def test_six_presets_two_hosted_with_token_prices():
-    assert list(models.MODEL_REGISTRY) == ["llama-3b", "qwen3-4b", "mistral-24b",
-                                           "gpt-luna", "claude-haiku", "mistral-7b-vllm"]
-    assert models.OLLAMA_MODELS == ["llama-3b", "qwen3-4b", "mistral-24b"]
+def test_eight_presets_three_hosted_with_token_prices():
+    assert list(models.MODEL_REGISTRY) == ["llama-3b", "qwen3-4b", "qwen3-8b", "mistral-24b",
+                                           "gpt-luna", "claude-haiku", "mistral-7b-vllm",
+                                           "gemma-4-31b-free"]
+    assert models.OLLAMA_MODELS == ["llama-3b", "qwen3-4b", "qwen3-8b", "mistral-24b"]
+    assert models.get("gemma-4-31b-free").usd_per_mtok == (0.0, 0.0)  # free tier
     for name in ("gpt-luna", "claude-haiku"):
         p = models.get(name)
         assert p.digest is None and p.usd_per_mtok == (0.10, 0.50)

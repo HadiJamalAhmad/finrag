@@ -256,7 +256,10 @@ API and on the web page. No question or filing passage leaves our infrastructure
 |---|---|---|---|
 | `llama-3b` (default) | Meta Llama 3.2 3B | 4096 / 1024 | the baseline of every earlier number |
 | `qwen3-4b` | Alibaba Qwen3 4B | 12288 / 8192 | always reasons; `think: true` keeps the reasoning out of the answer |
+| `qwen3-8b` | Alibaba Qwen3 8B | 12288 / 8192 | the next size up, same reasoning settings; ~5.2 GB at 4-bit |
 | `mistral-24b` | Mistral Small 3.2 24B | 4096 / 1024 | ~15 GB at 4-bit: needs a 24 GB GPU |
+
+Hosted presets are opt-in, because the question and the retrieved passages go to the vendor: `gpt-luna`, `claude-haiku`, and `gemma-4-31b-free` (a free tier, through OpenRouter). The last one uses the generic OpenAI-compatible adapter: a preset names the server and the *name* of its key variable, so a new vendor is one registry entry, not new code. Every preset passes the same contract tests (`tests/test_model_contract.py`).
 
 **Bake-off** (`uv run modal run deploy/modal_app.py::bakeoff_all`): the seed suite, full
 pipeline with the LLM, one GPU container per model.

@@ -13,6 +13,7 @@ ProviderNotConfigured, which the API turns into a 503 naming the model.
 from __future__ import annotations
 
 import json
+import os
 import time
 
 import httpx
@@ -50,6 +51,15 @@ def api_key(preset: ModelPreset, settings) -> str:
         # Our own server: a key only if it was started with --api-key. vLLM ignores the
         # header otherwise, so a placeholder keeps the request shape identical.
         return settings.vllm_api_key or "EMPTY"
+    if preset.provider == "openai-compatible":
+        # Read by NAME from the environment (.env locally, the Modal secret in production):
+        # adding a vendor is one registry entry, not a new Settings field.
+        if not preset.base_url or not preset.key_env:
+            raise ProviderNotConfigured(f"model {preset.name!r} needs base_url and key_env")
+        key = os.environ.get(preset.key_env, "").strip()
+        if not key:
+            raise ProviderNotConfigured(f"model {preset.name!r} needs {preset.key_env}")
+        return key
     key = {"openai": settings.openai_api_key,
            "anthropic": settings.anthropic_api_key}.get(preset.provider, "")
     if not key:
@@ -62,8 +72,9 @@ def api_key(preset: ModelPreset, settings) -> str:
 def _openai_call(preset: ModelPreset, key: str, messages: list[dict],
                  tools: list[dict] | None = None,
                  base_url: str | None = None) -> tuple[dict, Usage, str | None]:
-    if preset.provider == "vllm":
-        # Open weights on our own vLLM server: deterministic, the classic token cap.
+    if preset.provider in ("vllm", "openai-compatible"):
+        # Our own vLLM server, or any OpenAI-compatible host: deterministic, the classic
+        # token cap. vLLM's address comes from settings, a hosted server's from its preset.
         body = {"model": preset.model_id, "messages": messages, "temperature": 0,
                 "max_tokens": preset.num_predict, **dict(preset.api_params)}
         url = f"{(base_url or '').rstrip('/')}/chat/completions"
@@ -206,8 +217,10 @@ def generate_hosted(prompt: str, preset: ModelPreset,
     """(answer, usage, done_reason, reasoning)."""
     key = api_key(preset, settings)
     user = [{"role": "user", "content": prompt}]
-    if preset.provider in ("openai", "vllm"):
-        msg, usage, done = _openai_call(preset, key, user, base_url=settings.vllm_url)
+    if preset.provider in ("openai", "vllm", "openai-compatible"):
+        msg, usage, done = _openai_call(preset, key, user, base_url=_base_url(preset, settings))
+        # Only "content" is the answer: reasoning models on compatible hosts put their
+        # reasoning in "reasoning_content" / "reasoning", which is never shown.
         return (msg.get("content") or "").strip(), usage, done, None
     if preset.provider == "anthropic":
         blocks, usage, done = _anthropic_call(preset, key, user)
@@ -215,10 +228,14 @@ def generate_hosted(prompt: str, preset: ModelPreset,
     raise ValueError(f"not a hosted provider: {preset.provider!r}")
 
 
+def _base_url(preset: ModelPreset, settings) -> str | None:
+    return settings.vllm_url if preset.provider == "vllm" else preset.base_url
+
+
 def chat_model(preset: ModelPreset, settings):
     key = api_key(preset, settings)
-    if preset.provider == "vllm":
-        return OpenAIChat(preset, key, settings.vllm_url)
+    if preset.provider in ("vllm", "openai-compatible"):
+        return OpenAIChat(preset, key, _base_url(preset, settings))
     return (OpenAIChat if preset.provider == "openai" else AnthropicChat)(preset, key)
 
 

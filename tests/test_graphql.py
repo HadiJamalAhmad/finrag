@@ -35,12 +35,14 @@ def gql(c, query: str) -> dict:
     return r.json()
 
 
-def test_models_lists_every_preset_and_availability(client):
+def test_models_lists_every_preset_and_availability(client, monkeypatch):
     c, _ = client
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)  # whoever runs it: no key
     data = gql(c, "{ models { name provider available digest } }")["data"]["models"]
     assert [m["name"] for m in data] == list(models.MODEL_REGISTRY)
     hosted = {m["name"]: m["available"] for m in data if m["provider"] not in models.SELF_HOSTED}
-    assert hosted == {"gpt-luna": False, "claude-haiku": False}  # no keys in this test
+    assert hosted == {"gpt-luna": False, "claude-haiku": False,  # no keys in this test
+                      "gemma-4-31b-free": False}
     # Our own vLLM server needs no vendor key: available as soon as VLLM_URL is set.
     own = {m["name"]: m["available"] for m in data if m["provider"] == "vllm"}
     assert own == {"mistral-7b-vllm": True}

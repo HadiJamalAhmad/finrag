@@ -49,7 +49,8 @@ def test_default_env_choice_and_a_loud_failure_on_unknown(monkeypatch):
     assert models.get().name == "llama-3b"
     monkeypatch.setenv("FINRAG_MODEL", "mistral-24b")
     assert models.get().model_id == "mistral-small3.2:24b"
-    with pytest.raises(ValueError, match="options: llama-3b, qwen3-4b, mistral-24b, gpt-luna"):
+    with pytest.raises(ValueError,
+                       match="options: llama-3b, qwen3-4b, qwen3-8b, mistral-24b, gpt-luna"):
         models.get("gpt-5")
 
 

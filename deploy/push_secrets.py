@@ -20,6 +20,14 @@ NAMES = ["OPENAI_API_KEY", "ANTHROPIC_API_KEY", "LANGFUSE_PUBLIC_KEY", "LANGFUSE
 ENV = Path(__file__).resolve().parents[1] / ".env"
 
 
+def _registry_key_names() -> list[str]:
+    """The key variables that OpenAI-compatible presets name (key_env): a preset added to
+    the registry gets its key pushed without editing this list."""
+    from finrag.models import MODEL_REGISTRY
+
+    return sorted({p.key_env for p in MODEL_REGISTRY.values() if p.key_env})
+
+
 def read_env(path: Path) -> dict[str, str]:
     out = {}
     for line in path.read_text(encoding="utf-8").splitlines():
@@ -32,7 +40,7 @@ def read_env(path: Path) -> dict[str, str]:
 
 def main() -> None:
     env = read_env(ENV)
-    found = {k: env[k] for k in NAMES if env.get(k)}
+    found = {k: env[k] for k in [*NAMES, *_registry_key_names()] if env.get(k)}
     if not found:
         sys.exit(f"none of {', '.join(NAMES)} is set in .env: nothing pushed")
     args = ["modal", "secret", "create", "finrag-providers", "--force",

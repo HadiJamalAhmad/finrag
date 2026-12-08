@@ -4,7 +4,8 @@ Adding a model is one line here (an Ollama model also needs its digest in
 deploy/models.lock); choosing one is one environment variable, `FINRAG_MODEL`, the
 `--model` flag, or the `model` field of an API request:
 
-    FINRAG_MODEL = llama-3b | qwen3-4b | mistral-24b | gpt-luna | claude-haiku
+    FINRAG_MODEL = llama-3b | qwen3-4b | qwen3-8b | mistral-24b | gpt-luna | claude-haiku
+                 | mistral-7b-vllm | gemma-4-31b-free
 
 Two kinds of preset behind the same calls (answer.generate, the agent's chat model):
 - provider "ollama": open weights on our own GPU, pinned by digest. No question or
@@ -31,7 +32,12 @@ class ModelPreset:
     # checks. Hosted models have none (None).
     digest: str | None
     label: str  # shown to users: vendor, model, size
-    provider: str = "ollama"  # ollama | vllm | openai | anthropic
+    provider: str = "ollama"  # ollama | vllm | openai | anthropic | openai-compatible
+    # openai-compatible: any hosted server that speaks OpenAI's chat completions (OpenRouter,
+    # Z.ai, Groq, Mistral...). One adapter for all of them: the preset names the server and
+    # the NAME of the environment variable holding its key, never the key itself.
+    base_url: str | None = None
+    key_env: str | None = None
     # vllm: the Hugging Face revision (commit) the server must load. Like an Ollama digest,
     # a revision names the weights; a repo name alone is a moving pointer.
     hf_revision: str | None = None
@@ -67,6 +73,18 @@ MODEL_REGISTRY: dict[str, ModelPreset] = {
         model_id="qwen3:4b",
         digest="359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
         label="Alibaba Qwen3 4B",
+        think=True,
+        num_ctx=12288,
+        num_predict=8192,
+    ),
+    # The next size up in the same family (Apache 2.0), ~5.2 GB at 4-bit: same always-on
+    # reasoning, so the same settings as qwen3-4b. Fits the L4; on a 6 GB laptop GPU part
+    # of the context spills to the CPU (slower, still local). Digest read 2026-12-08.
+    "qwen3-8b": ModelPreset(
+        name="qwen3-8b",
+        model_id="qwen3:8b",
+        digest="500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        label="Alibaba Qwen3 8B",
         think=True,
         num_ctx=12288,
         num_predict=8192,
@@ -115,6 +133,21 @@ MODEL_REGISTRY: dict[str, ModelPreset] = {
         label="Mistral 7B Instruct v0.3 (vLLM)",
         provider="vllm",
         hf_revision="60b99dcbc7f853b7cd18472a607e8d045b96f03e",
+    ),
+    # Free, hosted, through OpenRouter's OpenAI-compatible API (ID and $0 price read on
+    # 2026-12-08 from openrouter.ai/api/v1/models; tools supported). Free tiers are rate
+    # limited and the question plus public SEC passages go to the provider: opt-in, like
+    # every hosted preset. Needs a free OPENROUTER_API_KEY; without it: unavailable (503).
+    "gemma-4-31b-free": ModelPreset(
+        name="gemma-4-31b-free",
+        model_id="google/gemma-4-31b-it:free",
+        digest=None,
+        label="Google Gemma 4 31B (OpenRouter, free tier)",
+        provider="openai-compatible",
+        base_url="https://openrouter.ai/api/v1",
+        key_env="OPENROUTER_API_KEY",
+        usd_per_mtok=(0.0, 0.0),
+        num_predict=4096,
     ),
     # <- ADD A MODEL AS ONE LINE HERE (Ollama: and its digest in deploy/models.lock)
 }
@@ -251,7 +284,7 @@ def detect_gpu(nvidia_name: str) -> str:
 
 def model_parameters(preset: ModelPreset) -> dict:
     """What the generation was asked with, recorded on its Langfuse observation."""
-    if preset.provider == "vllm":
+    if preset.provider in ("vllm", "openai-compatible"):
         return {"temperature": 0, "max_tokens": preset.num_predict}
     if preset.provider == "ollama":
         params = {"temperature": 0, "num_ctx": preset.num_ctx, "num_predict": preset.num_predict}

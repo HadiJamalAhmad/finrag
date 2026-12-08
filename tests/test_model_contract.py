@@ -35,13 +35,18 @@ from finrag import answer as ans
 from finrag.config import Settings
 
 KEYS = {"openai": "sk-openai-test", "anthropic": "sk-ant-test", "vllm": "vk-vllm-test"}
+# OpenAI-compatible presets read their key by name (key_env) from the environment.
+ENV_KEYS = {p.key_env: f"sk-{p.key_env.lower()}-test"
+            for p in models.MODEL_REGISTRY.values() if p.key_env}
 S = Settings(sec_user_agent="x y@z", min_score=0.55, gpu="L4",
              openai_api_key=KEYS["openai"], anthropic_api_key=KEYS["anthropic"],
              vllm_api_key=KEYS["vllm"], vllm_url="http://vllm.test:8000/v1",
              ollama_url="http://ollama.test:11434")
 # Each credential may only travel to its own host (rule 7).
 KEY_HOST = {KEYS["openai"]: "api.openai.com", KEYS["anthropic"]: "api.anthropic.com",
-            KEYS["vllm"]: "vllm.test"}
+            KEYS["vllm"]: "vllm.test",
+            **{ENV_KEYS[p.key_env]: urlparse(p.base_url).hostname
+               for p in models.MODEL_REGISTRY.values() if p.key_env}}
 
 ANSWER, REASONING = "A supplier [1].", "let me check the filing"
 TOOLS = [{"type": "function", "function": {"name": "calculate", "description": "math",
@@ -91,7 +96,7 @@ def _anthropic(scenario: str, path: str) -> dict:
 
 
 WIRE = {"ollama": _ollama, "vllm": _openai_compatible, "openai": _openai_compatible,
-        "anthropic": _anthropic}
+        "anthropic": _anthropic, "openai-compatible": _openai_compatible}
 
 
 class _Resp:
@@ -103,6 +108,12 @@ class _Resp:
 
     def json(self):
         return self._body
+
+
+@pytest.fixture(autouse=True)
+def env_keys(monkeypatch):
+    for env, value in ENV_KEYS.items():
+        monkeypatch.setenv(env, value)
 
 
 @pytest.fixture
@@ -190,8 +201,10 @@ def test_6_with_its_configuration_a_preset_is_available(name):
 
 
 @pytest.mark.parametrize("name", NEEDS_CONFIG)
-def test_6_without_its_configuration_a_preset_is_unavailable_and_says_why(name, wire):
+def test_6_without_its_configuration_a_preset_is_unavailable_and_says_why(name, wire, monkeypatch):
     bare = replace(S, model=name, openai_api_key="", anthropic_api_key="", vllm_url="")
+    for env in ENV_KEYS:
+        monkeypatch.delenv(env)
     preset = models.get(name)
     wire["provider"] = preset.provider
     assert not providers.available(preset, bare)
