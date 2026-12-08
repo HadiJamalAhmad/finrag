@@ -4,6 +4,12 @@ Suite format (one JSON object per line):
   {"id": "...", "question": "...", "answerable": true,
    "gold": {"ticker": "AAPL", "form": "10-K", "section": "1A"}}
   {"id": "...", "question": "...", "answerable": false, "why": "company not in corpus"}
+  {"id": "...", "question": "...", "answerable": true, "gold": {...},
+   "must_contain": ["478,834", "478.8 billion"]}   # the figure a correct answer states
+
+Answer form (form.py), on every answer the model gave: copy_rate is the share that are a
+pasted excerpt rather than an answer. figure_accuracy: the share of must_contain cases
+answered with the expected figure (a refusal counts as a miss).
 
 Thresholds are written down BEFORE the first run and never relaxed to pass:
 a red number is a finding, and it is reported as one.
@@ -17,11 +23,14 @@ from datetime import UTC, datetime
 from pathlib import Path
 from statistics import mean
 
-from finrag import metrics
+from finrag import form, metrics
 from finrag.answer import answer
 from finrag.models import SELF_HOSTED
 
 GATES = {"recall@5": (">=", 0.80), "mrr": (">=", 0.60), "false_accept_rate": ("<=", 0.10)}
+# Written 2026-12-08, before the first run that measures them; gated only when the
+# suite produces the number (figure_accuracy needs must_contain cases).
+QUALITY_GATES = {"copy_rate": ("<=", 0.10), "figure_accuracy": (">=", 0.80)}
 
 
 def load_suite(path: Path) -> list[dict]:
@@ -59,6 +68,11 @@ def run(suite: list[dict], sc, store, settings, llm=None, with_llm: bool = True,
                                    comment=f"case {case['id']}: {stage}")
             seconds.append(dt)
             extra = {"seconds": round(dt, 2)}
+            if not refused:
+                extra |= {"copy_ratio": a.copy_ratio, "copied": a.copied}
+            if case.get("must_contain"):
+                extra["figure_ok"] = (not refused) and form.contains_figure(
+                    a.answer, case["must_contain"])
             if a.usage:
                 usages.append(a.usage)
                 extra |= {k: a.usage[k] for k in
@@ -90,10 +104,25 @@ def run(suite: list[dict], sc, store, settings, llm=None, with_llm: bool = True,
         **metrics.refusal_scores(refusal_rows),
     }
     if with_llm:
+        report |= _form_scores(cases)
         report |= _cost_and_latency(settings, seconds, usages)
     report["cases"] = cases
     report["gates"] = {name: _gate(report.get(name), op, t) for name, (op, t) in GATES.items()}
+    report["gates"] |= {name: _gate(report[name], op, t) for name, (op, t) in
+                        QUALITY_GATES.items() if report.get(name) is not None}
     return report
+
+
+def _form_scores(cases: list[dict]) -> dict:
+    answered = [c for c in cases if "copied" in c]
+    figures = [c for c in cases if "figure_ok" in c]
+    return {
+        "copy_rate": round(sum(bool(c["copied"]) for c in answered) / len(answered), 3)
+        if answered else None,
+        "figure_accuracy": round(sum(c["figure_ok"] for c in figures) / len(figures), 3)
+        if figures else None,
+        "n_figure_cases": len(figures),
+    }
 
 
 def _cost_and_latency(settings, seconds: list[float], usages: list[dict]) -> dict:

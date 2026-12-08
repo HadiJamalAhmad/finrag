@@ -265,8 +265,10 @@ def upload_data() -> None:
 
 @app.local_entrypoint()
 def bakeoff_all(models: str = "llama-3b,qwen3-4b,mistral-24b,gpt-luna,claude-haiku",
-                suite: str = "eval/suites/seed.jsonl") -> None:
-    """One container per model, in parallel; reports land in eval/reports/bakeoff-*.json."""
+                suite: str = "eval/suites/seed.jsonl", tag: str = "") -> None:
+    """One container per model, in parallel; reports land in eval/reports/bakeoff-*.json.
+    --tag names a separate series (bakeoff-<tag>-<model>.json), so a new measurement
+    never overwrites the reports the README cites."""
     from finrag.models import get
 
     names = [m.strip() for m in models.split(",") if m.strip()]
@@ -277,7 +279,8 @@ def bakeoff_all(models: str = "llama-3b,qwen3-4b,mistral-24b,gpt-luna,claude-hai
              for n in names]
     rows = []
     for name, rep in zip(names, [c.get() for c in calls], strict=True):
-        (out_dir / f"bakeoff-{name}.json").write_text(json.dumps(rep, indent=2),
+        prefix = f"bakeoff-{tag}-" if tag else "bakeoff-"
+        (out_dir / f"{prefix}{name}.json").write_text(json.dumps(rep, indent=2),
                                                      encoding="utf-8")
         g, lat, u = rep["gates"], rep["latency_s"], rep["usage"]
         where = rep["model"]["gpu"] or rep["model"]["provider"]
@@ -286,6 +289,8 @@ def bakeoff_all(models: str = "llama-3b,qwen3-4b,mistral-24b,gpt-luna,claude-hai
                     f"false_accept {rep['false_accept_rate']}"
                     f"{'' if g['false_accept_rate']['pass'] else ' FAIL'}  "
                     f"over_refusal {rep.get('over_refusal_rate')}  "
+                    f"copy_rate {rep.get('copy_rate')}  "
+                    f"figure_accuracy {rep.get('figure_accuracy')}  "
                     f"p50 {lat['p50']} s  p95 {lat['p95']} s  "
                     f"cost/answer {u['est_cost_usd_per_llm_answer']} USD")
     print("\n".join(rows))

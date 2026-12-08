@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 
 import httpx
 
-from finrag import grounding, pii, scope
+from finrag import form, grounding, pii, scope
 from finrag.config import Settings
 from finrag.models import Usage, model_parameters, ollama_options, strip_thinking, unfinished
 from finrag.tracing import NULL
@@ -45,6 +45,10 @@ class Answer:
     trace_id: str | None = None
     # Personal data masked in the question, by kind ({"NIR": 1}): counts, never values.
     pii: dict = field(default_factory=dict)
+    # Share of the answer copied word for word from the excerpts (form.py): measured on
+    # every answer the model gave, so the eval can see a pasted passage.
+    copy_ratio: float | None = None
+    copied: bool | None = None
 
 
 @dataclass(frozen=True)
@@ -229,8 +233,10 @@ def _answer(question: str, sc: scope.Scope, store, settings: Settings, llm, obs,
         return Answer(question, refusal, True, "numbers",
                       "figures not found in the cited filings", sources, check.ungrounded,
                       usage=usage)
+    shape = form.check(text, [p["text"] for _, p in hits])
     return Answer(question, text, False, "answered", "ok",
-                  [s for s in sources if s["n"] in cited], usage=usage)
+                  [s for s in sources if s["n"] in cited], usage=usage,
+                  copy_ratio=shape.copy_ratio, copied=shape.copied)
 
 
 def _usage_fields(usage: dict | None) -> dict:
