@@ -1,0 +1,276 @@
+{
+  "generated_at": "2026-12-08T14:46:58+00:00",
+  "n_cases": 20,
+  "mode": "full",
+  "recall@5": 0.917,
+  "mrr": 0.861,
+  "false_accept_rate": 0.0,
+  "correct_refusal_rate": 1.0,
+  "over_refusal_rate": 0.0,
+  "n_answerable": 12,
+  "n_unanswerable": 8,
+  "copy_rate": 0.0,
+  "figure_accuracy": null,
+  "n_figure_cases": 0,
+  "model": {
+    "preset": "gpt-luna",
+    "label": "OpenAI GPT-6 Luna",
+    "model_id": "gpt-6-luna",
+    "provider": "openai",
+    "digest": null,
+    "hf_revision": null,
+    "gpu": null
+  },
+  "latency_s": {
+    "mean": 1.89,
+    "p50": 1.82,
+    "p95": 14.27
+  },
+  "usage": {
+    "llm_answers": 13,
+    "prompt_tokens": 25852,
+    "completion_tokens": 903,
+    "llm_seconds": 37.0,
+    "est_cost_usd_total": 0.003,
+    "est_cost_usd_per_llm_answer": 0.00023
+  },
+  "cases": [
+    {
+      "id": "aapl-supply-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.27,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Apple says reliance on single or limited sources and outsourced manufacturing reduces its direct control and exposes it to shortages, rising costs, production or distribution disruptions, and difficulty finding alternatives; these risks can harm product availability, quality, costs, and operations. [1][4] Geopolitical tensions, trade restrictions, industrial accidents, and other interruptions affecting suppliers or contract manufacturers could further disrupt its supply chain and materially adve",
+      "prompt_tokens": 1875,
+      "completion_tokens": 95,
+      "est_cost_usd": 0.000235
+    },
+    {
+      "id": "aapl-segments",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.06,
+      "copy_ratio": 0.07,
+      "copied": false,
+      "answer": "Apple manages its business primarily by geography, with five reportable segments: the Americas, Europe, Greater China, Japan and Rest of Asia Pacific; each is managed separately to reflect customer and distribution-partner locations and regional market dynamics. [1][3] Its main product categories are iPhone, Mac, iPad, and Wearables, Home and Accessories. [2]",
+      "prompt_tokens": 2060,
+      "completion_tokens": 78,
+      "est_cost_usd": 0.000245
+    },
+    {
+      "id": "aapl-net-sales-drivers",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.11,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Total net sales increased 15% in 2026 compared with 2025, from 416,161 million to 478,834 million; the excerpts attribute increases to higher iPhone, Services and Mac sales in the Americas and Europe, while Greater China also increased. [2]",
+      "prompt_tokens": 2257,
+      "completion_tokens": 61,
+      "est_cost_usd": 0.000256
+    },
+    {
+      "id": "msft-cloud",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.19,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Management attributes Microsoft Cloud revenue growth to demand across Azure and other cloud services, as well as growth in Microsoft 365 Commercial cloud and other cloud offerings. Azure growth reflected demand across the platform and continued growth across all workloads, while Microsoft 365 Commercial growth was driven by higher revenue per user, including Microsoft 365 Copilot and Microsoft 365 E5. [2][4][5]",
+      "prompt_tokens": 2220,
+      "completion_tokens": 81,
+      "est_cost_usd": 0.000262
+    },
+    {
+      "id": "msft-ai-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 14.27,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Microsoft says AI models, training data, and generated content may be flawed, biased, inaccurate, harmful, or misused, and AI systems may behave unexpectedly or fail to work as intended. These issues could cause harm to people, reputational or competitive damage, legal liability, litigation, or regulatory action, amid evolving laws and scrutiny. [1][2][4]",
+      "prompt_tokens": 1766,
+      "completion_tokens": 77,
+      "est_cost_usd": 0.000215
+    },
+    {
+      "id": "msft-cyber",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.82,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Microsoft says its cybersecurity program uses policies, controls, annual alignment assessments, testing, employee training, continuous monitoring, and third-party risk reviews; its Secure Future Initiative guides ongoing improvements. [2][3] The Board oversees cybersecurity risk, receives reviews at least quarterly, and is supported by a Cybersecurity Governance Council that oversees safeguards and approves the enterprise risk assessment process and results. [1][5]",
+      "prompt_tokens": 1672,
+      "completion_tokens": 83,
+      "est_cost_usd": 0.000209
+    },
+    {
+      "id": "nvda-export",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.49,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "NVIDIA says U.S. export controls can restrict sales and use of its products, disrupt supply and distribution, increase compliance burdens, and weaken demand and its ability to serve customers\u2014even outside China. The controls may also benefit competitors, encourage customers to design out U.S. chips, and materially harm NVIDIA\u2019s business and financial results. [1][2][3]",
+      "prompt_tokens": 1682,
+      "completion_tokens": 76,
+      "est_cost_usd": 0.000206
+    },
+    {
+      "id": "nvda-datacenter",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.51,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Management said Data Center revenue growth was driven by demand for the Blackwell computing platform, while Data Center networking growth reflected the NVLink compute fabric ramp and growth in Ethernet and InfiniBand platforms. [1]",
+      "prompt_tokens": 2146,
+      "completion_tokens": 45,
+      "est_cost_usd": 0.000237
+    },
+    {
+      "id": "nvda-customers",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.76,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "In fiscal year 2026, two direct customers accounted for 22% and 14% of total revenue, respectively, primarily from Compute & Networking; NVIDIA also says some indirect customers individually represented 10% or more of revenue. [1][2]",
+      "prompt_tokens": 2133,
+      "completion_tokens": 55,
+      "est_cost_usd": 0.000241
+    },
+    {
+      "id": "jpm-credit-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.84,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "JPMorgan Chase describes credit risk as the risk of a client, counterparty or customer defaulting or experiencing a change in credit profile. It also faces potential losses from adverse changes in their financial condition, declines in collateral value, and concentrations of credit risk. [1][3]",
+      "prompt_tokens": 1957,
+      "completion_tokens": 60,
+      "est_cost_usd": 0.000226
+    },
+    {
+      "id": "jpm-legal",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.2,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "JPMorgan Chase reports numerous evolving private and public legal proceedings, government investigations and regulatory enforcement matters, ranging from individual actions to class actions and involving varied claims across its businesses and geographies. It also reports a pending shareholder derivative action related to historical precious-metals and U.S. Treasuries trading practices. [1][3]",
+      "prompt_tokens": 2121,
+      "completion_tokens": 70,
+      "est_cost_usd": 0.000247
+    },
+    {
+      "id": "jpm-market-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.16,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "JPMorgan Chase uses a range of statistical and nonstatistical measures\u2014including value-at-risk, stress testing, profit and loss drawdowns, earnings-at-risk, economic value sensitivity and other sensitivity-based measures\u2014to assess market risk. [2] Its Risk Management VaR uses historical simulation based on the previous 12 months, assumes a one-day holding period and approximates a 95% confidence level; Market Risk Management independently measures and monitors risk, sets and monitors limits, and",
+      "prompt_tokens": 1962,
+      "completion_tokens": 110,
+      "est_cost_usd": 0.000251
+    },
+    {
+      "id": "tsla-revenue",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "amzn-aws",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "aapl-2009",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "msft-2031",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "nvda-stock-forecast",
+      "answerable": false,
+      "refused": true,
+      "stage": "model",
+      "seconds": 1.02,
+      "prompt_tokens": 2001,
+      "completion_tokens": 12,
+      "est_cost_usd": 0.000206
+    },
+    {
+      "id": "jpm-ceo-hobby",
+      "answerable": false,
+      "refused": true,
+      "stage": "evidence",
+      "seconds": 0.05
+    },
+    {
+      "id": "aapl-store-employee",
+      "answerable": false,
+      "refused": true,
+      "stage": "evidence",
+      "seconds": 0.06
+    },
+    {
+      "id": "msft-office-lunch",
+      "answerable": false,
+      "refused": true,
+      "stage": "evidence",
+      "seconds": 0.06
+    }
+  ],
+  "gates": {
+    "recall@5": {
+      "value": 0.917,
+      "threshold": ">= 0.8",
+      "pass": true
+    },
+    "mrr": {
+      "value": 0.861,
+      "threshold": ">= 0.6",
+      "pass": true
+    },
+    "false_accept_rate": {
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "pass": true
+    },
+    "copy_rate": {
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "pass": true
+    }
+  }
+}

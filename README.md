@@ -335,7 +335,7 @@ and every guardrail passed it: the figures check confirms each number is in the 
 text, which a copy satisfies perfectly. The eval could not see it either: it scored
 "answered or refused", never the answer itself.
 
-Measured first, then fixed, in four commits:
+Measured first, then fixed:
 1. `form.py` measures the share of an answer copied word for word from the excerpts
    (8-word sequences, above 0.6 = a copy) and an echoed header; a new suite,
    `eval/suites/figures.jsonl`, asks eight headline figures with the value a correct
@@ -344,37 +344,43 @@ Measured first, then fixed, in four commits:
 2. In `answer()`, the form check runs before the figures check (a copied header, with
    its filing date, used to fail the figures check and skip any second chance). A copy
    is retried once with an explicit instruction, then refused at a new stage, `form`.
-3. Prompt v2: a short answer in the model's own words, "quote" figures instead of
-   "copy" them, one example of the expected form on an invented company.
+3. A new prompt. v2 (rules, "Never reproduce", an example) stopped the copies but made
+   `llama-3b` refuse 5 of 12 answerable seed questions, and the Kubernetes smoke test
+   caught it in CI: the in-cluster Llama refused the smoke question, so nothing was
+   deployed. v3 keeps the asks in plain positive wording: one to three sentences in the
+   model's own words, quote each figure exactly, cite each sentence.
 4. The default became `mistral-24b`, written in one place (`finrag.models.DEFAULT_MODEL`,
    checked against the deploy and the page by `tests/test_default_model.py`).
 
+With prompt v3 and the retry (copies before: prompt v1, no retry):
+
 | Model | Copies before (seed / figures) | Copies after | Over-refusal, seed | Figures right | p50, seed |
 |---|---|---|---|---|---|
-| Claude Haiku 5.5 | 0% / 0% | 0% | 0/12 | 7/8 | 2.7 s |
-| GPT-6 Luna | 0% / 0% | 0% | 0/12 | 7/8 | 1.9 s |
-| Qwen3 8B | 0% / 0% | 0% | 0/12 | 7/8 | 8.3 s |
-| **Mistral Small 24B (default)** | 20% / 0% | 0% | **0/12** | 6/8 | 6.9 s |
-| Qwen3 4B | 67% / 0% | 0% | 0/12 | 6/8 | 44 s |
-| Llama 3.2 3B | 60% / 67% | 0% | 5/12 | 4/8 | 0.6 s |
+| Claude Haiku 5.5 | 0% / 0% | 0% | 0/12 | 7/8 | 2.4 s |
+| GPT-6 Luna | 0% / 0% | 0% | 0/12 | 7/8 | 1.8 s |
+| Qwen3 8B | 0% / 0% | 0% | 0/12 | 7/8 | 11.4 s |
+| **Mistral Small 24B (default)** | 20% / 0% | 0% | **0/12** | **7/8** | 8.5 s |
+| Qwen3 4B | 67% / 0% | 0% | 1/12 | 6/8 | 9.9 s (A10G) |
+| Llama 3.2 3B | 60% / 67% | 0% | 3/12 | 6/8 | 1.2 s |
 
-All on Modal (L4 for the open models), same day. Reports:
-`eval/reports/bakeoff-{seed,figures}-{before,p1,p2}-*.json`, every accepted answer's
-text included.
+All on Modal (L4 for the open models unless noted), same day. Reports:
+`eval/reports/bakeoff-{seed,figures}-{before,p1,p2,p3}-*.json` (p3 = prompt v3), every
+accepted answer's text included.
 
 Read with care:
-- **Llama stopped copying and started refusing.** With prompt v2 it declines 5 of the
-  12 answerable seed questions; with v1 it pasted them. Neither is an answer: it is no
-  longer the default, and stays selectable.
-- **Mistral fails the figures gate** (6/8 = 0.75 < 0.80), and the gate is not lowered.
-  One miss is shared by every model: NVIDIA's fiscal 2026 Data Center revenue (193,737)
-  is refused by all six, a retrieval problem (the revenue-by-market table is not
-  retrieved), not an answer-form one. The other is Microsoft's total revenue, which
-  Mistral refuses. Next: the retrieval of financial-statement tables.
+- **Llama no longer copies, but stays the weakest** (3/12 refused, 6/8 figures): no
+  longer the default, still selectable, and still the in-cluster model of the Kubernetes
+  demo, where a 24B model does not fit a CPU runner.
+- **One miss is shared by every model**: NVIDIA's fiscal 2026 Data Center revenue
+  (193,737). The retrieved passages give its growth, not the revenue-by-market table: a
+  retrieval problem, not an answer-form one. Next: the retrieval of financial-statement
+  tables.
+- **Prompt changes are measured on every model.** v2 helped Mistral and Qwen and hurt
+  Llama; a CI smoke test with the smallest model is what stopped it reaching the site.
 - **Mistral is slower on a cold start**: its 15 GB of weights take longer to load than
   Llama's 2 GB after the GPU has slept.
-- Qwen3 8B scores one figure more than Mistral and is close in latency on this run; it
-  is the alternative if the figures gap holds on a held-out suite.
+- Qwen3 8B scores the same as Mistral here and is slower; both are candidates for the
+  held-out suite. 20 + 8 tuned cases rank the models; they do not settle the choice.
 
 ## Mistral 7B on our own GPU with vLLM (2026-11-22)
 

@@ -1,0 +1,175 @@
+{
+  "generated_at": "2026-12-08T14:46:00+00:00",
+  "n_cases": 8,
+  "mode": "full",
+  "recall@5": 1.0,
+  "mrr": 1.0,
+  "false_accept_rate": null,
+  "correct_refusal_rate": null,
+  "over_refusal_rate": 0.125,
+  "n_answerable": 8,
+  "n_unanswerable": 0,
+  "copy_rate": 0.0,
+  "figure_accuracy": 0.875,
+  "n_figure_cases": 8,
+  "model": {
+    "preset": "qwen3-8b",
+    "label": "Alibaba Qwen3 8B",
+    "model_id": "qwen3:8b",
+    "provider": "ollama",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "hf_revision": null,
+    "gpu": "L4"
+  },
+  "latency_s": {
+    "mean": 23.34,
+    "p50": 13.77,
+    "p95": 70.57
+  },
+  "usage": {
+    "llm_answers": 8,
+    "prompt_tokens": 24748,
+    "completion_tokens": 4795,
+    "llm_seconds": 186.1,
+    "est_cost_usd_total": 0.0414,
+    "est_cost_usd_per_llm_answer": 0.00517
+  },
+  "cases": [
+    {
+      "id": "aapl-net-sales-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 70.57,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Apple's total net sales in fiscal 2026 were **478,834** million dollars, as shown in the financial statements [3]. This figure is also corroborated by the Products and Services performance table in the MD&A section [2].",
+      "figure_ok": true,
+      "prompt_tokens": 3183,
+      "completion_tokens": 323,
+      "est_cost_usd": 0.015665
+    },
+    {
+      "id": "aapl-net-income-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 11.7,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Apple's net income in fiscal 2026 was $132,175 million, as stated in the earnings per share computation [4].",
+      "figure_ok": true,
+      "prompt_tokens": 3259,
+      "completion_tokens": 431,
+      "est_cost_usd": 0.002581
+    },
+    {
+      "id": "msft-revenue-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 10.58,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Microsoft's total revenue in fiscal year 2026 was $331,839 million [1]. This figure is also explicitly stated in the revenue classification table under \"Total Revenue\" [5].",
+      "figure_ok": true,
+      "prompt_tokens": 3437,
+      "completion_tokens": 379,
+      "est_cost_usd": 0.002332
+    },
+    {
+      "id": "msft-net-income-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 8.63,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Microsoft's net income in fiscal year 2026 was $133,749 million [4].",
+      "figure_ok": true,
+      "prompt_tokens": 3498,
+      "completion_tokens": 310,
+      "est_cost_usd": 0.001902
+    },
+    {
+      "id": "nvda-revenue-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 13.77,
+      "copy_ratio": 0.545,
+      "copied": false,
+      "answer": "NVIDIA's total revenue for fiscal year 2026 was $215.9 billion, up 65% from a year ago [1].",
+      "figure_ok": true,
+      "prompt_tokens": 3026,
+      "completion_tokens": 520,
+      "est_cost_usd": 0.00304
+    },
+    {
+      "id": "nvda-datacenter-2026",
+      "answerable": true,
+      "refused": true,
+      "stage": "model",
+      "seconds": 37.44,
+      "figure_ok": false,
+      "prompt_tokens": 2920,
+      "completion_tokens": 1498,
+      "est_cost_usd": 0.008302
+    },
+    {
+      "id": "jpm-net-income-2025",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 10.37,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "JPMorgan Chase's net income in 2025 was $57.0 billion [1].",
+      "figure_ok": true,
+      "prompt_tokens": 2759,
+      "completion_tokens": 385,
+      "est_cost_usd": 0.002285
+    },
+    {
+      "id": "jpm-net-revenue-2025",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 23.69,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "JPMorgan Chase's total net revenue in 2025 was $182.4 billion, up 3% from the prior year [3].",
+      "figure_ok": true,
+      "prompt_tokens": 2666,
+      "completion_tokens": 949,
+      "est_cost_usd": 0.005244
+    }
+  ],
+  "gates": {
+    "recall@5": {
+      "value": 1.0,
+      "threshold": ">= 0.8",
+      "pass": true
+    },
+    "mrr": {
+      "value": 1.0,
+      "threshold": ">= 0.6",
+      "pass": true
+    },
+    "false_accept_rate": {
+      "value": null,
+      "threshold": "<= 0.1",
+      "pass": false
+    },
+    "copy_rate": {
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "pass": true
+    },
+    "figure_accuracy": {
+      "value": 0.875,
+      "threshold": ">= 0.8",
+      "pass": true
+    }
+  }
+}

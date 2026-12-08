@@ -1,0 +1,276 @@
+{
+  "generated_at": "2026-12-08T14:46:56+00:00",
+  "n_cases": 20,
+  "mode": "full",
+  "recall@5": 0.917,
+  "mrr": 0.861,
+  "false_accept_rate": 0.0,
+  "correct_refusal_rate": 1.0,
+  "over_refusal_rate": 0.0,
+  "n_answerable": 12,
+  "n_unanswerable": 8,
+  "copy_rate": 0.0,
+  "figure_accuracy": null,
+  "n_figure_cases": 0,
+  "model": {
+    "preset": "claude-haiku",
+    "label": "Anthropic Claude Haiku 5.5",
+    "model_id": "claude-haiku-5-5",
+    "provider": "anthropic",
+    "digest": null,
+    "hf_revision": null,
+    "gpu": null
+  },
+  "latency_s": {
+    "mean": 1.75,
+    "p50": 2.41,
+    "p95": 4.01
+  },
+  "usage": {
+    "llm_answers": 13,
+    "prompt_tokens": 42216,
+    "completion_tokens": 6820,
+    "llm_seconds": 34.0,
+    "est_cost_usd_total": 0.0076,
+    "est_cost_usd_per_llm_answer": 0.00059
+  },
+  "cases": [
+    {
+      "id": "aapl-supply-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 3.22,
+      "copy_ratio": 0.022,
+      "copied": false,
+      "answer": "Apple says it outsources much of its manufacturing, final assembly, and logistics to partners, mainly in Asia. That lowers costs but reduces its direct control over production, quality, and distribution, and Apple remains responsible to consumers for product defects [1]. It also relies on single or limited sources for critical components, so shortages, rising costs, trade or geopolitical disruptions, industrial accidents, and public health events could interrupt supply or raise prices [2][3][4].",
+      "prompt_tokens": 3059,
+      "completion_tokens": 567,
+      "est_cost_usd": 0.000589
+    },
+    {
+      "id": "aapl-segments",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.7,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Apple manages its business primarily by geography, with five reportable segments: Americas, Europe (which also includes India, the Middle East and Africa), Greater China (China mainland, Hong Kong and Taiwan), Japan, and Rest of Asia Pacific [1][3]. Its main product lines are iPhone, Mac, iPad, and Wearables, Home and Accessories, and the company also sells related services [2].",
+      "prompt_tokens": 3305,
+      "completion_tokens": 581,
+      "est_cost_usd": 0.000621
+    },
+    {
+      "id": "aapl-net-sales-drivers",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 3.36,
+      "copy_ratio": 0.016,
+      "copied": false,
+      "answer": "Total net sales rose 15%, from 416,161 (dollars in millions) in 2025 to 478,834 (dollars in millions) in 2026 [2]. The MD&A attributes the increases in Americas and Europe mainly to higher net sales of iPhone, Services and Mac, and says favorable foreign currency movements also boosted Europe [2]. The excerpts do not state the drivers of the Greater China, Japan, or Rest of Asia Pacific changes [2].",
+      "prompt_tokens": 3471,
+      "completion_tokens": 712,
+      "est_cost_usd": 0.000703
+    },
+    {
+      "id": "msft-cloud",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 4.01,
+      "copy_ratio": 0.011,
+      "copied": false,
+      "answer": "Management attributes Microsoft 365 Commercial cloud revenue growth of 17% to higher revenue per user, driven by Microsoft 365 Copilot and Microsoft 365 E5, and notes that Microsoft 365 Commercial seats grew 6% in small and medium businesses and frontline worker offerings [5]. Azure and other cloud services revenue grew 41%, which management ties to demand for services across the platform, with growth across all workloads [2][4]. Microsoft 365 Consumer cloud revenue grew 28% on higher revenue pe",
+      "prompt_tokens": 3882,
+      "completion_tokens": 894,
+      "est_cost_usd": 0.000835
+    },
+    {
+      "id": "msft-ai-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.33,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Microsoft discloses that its AI models and training data may be flawed, biased, or inaccurate, and that AI outputs may be offensive, illegal, or harmful, which could cause legal, regulatory, or reputational damage [1][4]. It also flags risks from misuse, such as impersonation and misleading content generated with AI, and from over-reliance on companion or personalized AI systems [1][3]. Finally, it warns that conversational AI may pose distinct risks to children and adolescents, and that rising ",
+      "prompt_tokens": 2759,
+      "completion_tokens": 342,
+      "est_cost_usd": 0.000447
+    },
+    {
+      "id": "msft-cyber",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.54,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Microsoft says its Board of Directors oversees cybersecurity risk, with reviews \"at least quarterly,\" and its CISO leads cybersecurity strategy, engineering, and operations, supported by a Cybersecurity Governance Council [1]. Its program is built around the Secure Future Initiative, launched in \"November 2023\" and expanded in \"May 2024,\" and it uses ERM \"semiannual risk assessment[s],\" internal and third-party audits, and third-party vendor cybersecurity requirements [2][3].",
+      "prompt_tokens": 2927,
+      "completion_tokens": 456,
+      "est_cost_usd": 0.000521
+    },
+    {
+      "id": "nvda-export",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 3.03,
+      "copy_ratio": 0.02,
+      "copied": false,
+      "answer": "NVIDIA says U.S. export controls have a disproportionate impact on the company, can disadvantage it against competitors selling chips outside the controls, and have encouraged customers and overseas governments to design out U.S. semiconductors or buy from rivals [1]. It also states that, as of fiscal year 2026, it was effectively foreclosed from competing in China's data center compute market, and that controls have disrupted its supply chain, reduced demand in markets beyond China, and left it",
+      "prompt_tokens": 2600,
+      "completion_tokens": 534,
+      "est_cost_usd": 0.000527
+    },
+    {
+      "id": "nvda-datacenter",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.67,
+      "copy_ratio": 0.2,
+      "copied": false,
+      "answer": "Data Center computing revenue grew 59%, driven by demand for the Blackwell computing platform [1]. Data Center networking revenue grew 142%, driven by the introduction and continued ramp of NVLink compute fabric for GB200 and GB300 systems and by growth in Ethernet and InfiniBand platforms [1]. Blackwell architectures also represented the majority of Data Center revenue [2].",
+      "prompt_tokens": 3514,
+      "completion_tokens": 366,
+      "est_cost_usd": 0.000534
+    },
+    {
+      "id": "nvda-customers",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.44,
+      "copy_ratio": 0.056,
+      "copied": false,
+      "answer": "NVIDIA's revenue is concentrated among a few customers. In fiscal year 2026, one direct customer accounted for 22% of total revenue and another for 14%, both primarily in the Compute & Networking segment [1]. The company says it is concentrated among a limited number of direct and indirect customers, and some indirect customers individually represent 10% or more of revenue [1][2].",
+      "prompt_tokens": 3465,
+      "completion_tokens": 425,
+      "est_cost_usd": 0.000559
+    },
+    {
+      "id": "jpm-credit-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.41,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "JPMorgan Chase describes credit risk as the risk that a client, counterparty, or customer defaults or whose credit profile changes [1][2]. It says this exposure arises across consumer lending (home lending, credit cards, auto, and business banking) and wholesale activities such as lending, market-making, hedging, and securities financing, as well as through its investment securities and cash placed with banks [2]. The firm also flags risks from declines in collateral value, concentrations of cre",
+      "prompt_tokens": 3256,
+      "completion_tokens": 432,
+      "est_cost_usd": 0.000542
+    },
+    {
+      "id": "jpm-legal",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 3.31,
+      "copy_ratio": 0.134,
+      "copied": false,
+      "answer": "The filings describe a shareholder derivative action in the U.S. District Court for the Eastern District of New York against the Firm, its Board, and certain current and former officers. It concerns historical trading practices by former employees in the precious metals and U.S. treasuries markets, which were the subject of September 2020 resolutions with the DOJ, CFTC and SEC, and the defendants have moved to dismiss [1]. The Firm estimates reasonably possible losses in excess of reserves of \"$",
+      "prompt_tokens": 3577,
+      "completion_tokens": 806,
+      "est_cost_usd": 0.000761
+    },
+    {
+      "id": "jpm-market-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.77,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "JPMorgan measures market risk mainly with value-at-risk, a historical-simulation measure based on the previous 12 months of data, calculated over a one-day holding period using an expected tail-loss method that approximates a 95% confidence level [1]. Because no single measure captures market risk, Market Risk Management combines VaR with stress testing, profit and loss drawdowns, earnings-at-risk, economic value sensitivity, and other sensitivity measures, and it sets policy, independently moni",
+      "prompt_tokens": 3356,
+      "completion_tokens": 600,
+      "est_cost_usd": 0.000636
+    },
+    {
+      "id": "tsla-revenue",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "amzn-aws",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "aapl-2009",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "msft-2031",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "nvda-stock-forecast",
+      "answerable": false,
+      "refused": true,
+      "stage": "model",
+      "seconds": 1.1,
+      "prompt_tokens": 3045,
+      "completion_tokens": 105,
+      "est_cost_usd": 0.000357
+    },
+    {
+      "id": "jpm-ceo-hobby",
+      "answerable": false,
+      "refused": true,
+      "stage": "evidence",
+      "seconds": 0.05
+    },
+    {
+      "id": "aapl-store-employee",
+      "answerable": false,
+      "refused": true,
+      "stage": "evidence",
+      "seconds": 0.06
+    },
+    {
+      "id": "msft-office-lunch",
+      "answerable": false,
+      "refused": true,
+      "stage": "evidence",
+      "seconds": 0.05
+    }
+  ],
+  "gates": {
+    "recall@5": {
+      "value": 0.917,
+      "threshold": ">= 0.8",
+      "pass": true
+    },
+    "mrr": {
+      "value": 0.861,
+      "threshold": ">= 0.6",
+      "pass": true
+    },
+    "false_accept_rate": {
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "pass": true
+    },
+    "copy_rate": {
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "pass": true
+    }
+  }
+}

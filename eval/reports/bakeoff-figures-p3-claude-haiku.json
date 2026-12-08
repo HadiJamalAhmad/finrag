@@ -1,0 +1,175 @@
+{
+  "generated_at": "2026-12-08T14:42:13+00:00",
+  "n_cases": 8,
+  "mode": "full",
+  "recall@5": 1.0,
+  "mrr": 1.0,
+  "false_accept_rate": null,
+  "correct_refusal_rate": null,
+  "over_refusal_rate": 0.125,
+  "n_answerable": 8,
+  "n_unanswerable": 0,
+  "copy_rate": 0.0,
+  "figure_accuracy": 0.875,
+  "n_figure_cases": 8,
+  "model": {
+    "preset": "claude-haiku",
+    "label": "Anthropic Claude Haiku 5.5",
+    "model_id": "claude-haiku-5-5",
+    "provider": "anthropic",
+    "digest": null,
+    "hf_revision": null,
+    "gpu": null
+  },
+  "latency_s": {
+    "mean": 2.1,
+    "p50": 1.62,
+    "p95": 5.91
+  },
+  "usage": {
+    "llm_answers": 8,
+    "prompt_tokens": 30578,
+    "completion_tokens": 2260,
+    "llm_seconds": 16.5,
+    "est_cost_usd_total": 0.0042,
+    "est_cost_usd_per_llm_answer": 0.00052
+  },
+  "cases": [
+    {
+      "id": "aapl-net-sales-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.05,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Apple's total net sales for 2026 were 478,834 (dollars in millions) [2][3].",
+      "figure_ok": true,
+      "prompt_tokens": 3770,
+      "completion_tokens": 251,
+      "est_cost_usd": 0.000503
+    },
+    {
+      "id": "aapl-net-income-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.51,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Apple's net income for 2026 was 132,175 (in millions) [4].",
+      "figure_ok": true,
+      "prompt_tokens": 3967,
+      "completion_tokens": 182,
+      "est_cost_usd": 0.000488
+    },
+    {
+      "id": "msft-revenue-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.62,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Microsoft's total revenue for fiscal year 2026 was 331,839 (in millions) [1].",
+      "figure_ok": true,
+      "prompt_tokens": 4034,
+      "completion_tokens": 161,
+      "est_cost_usd": 0.000484
+    },
+    {
+      "id": "msft-net-income-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.36,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "Microsoft's net income for fiscal year 2026 was 133,749 (in millions). [4]",
+      "figure_ok": true,
+      "prompt_tokens": 3996,
+      "completion_tokens": 102,
+      "est_cost_usd": 0.000451
+    },
+    {
+      "id": "nvda-revenue-2026",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.0,
+      "copy_ratio": 0.105,
+      "copied": false,
+      "answer": "NVIDIA's revenue for fiscal year 2026 was $215.9 billion, up 65% from the prior year, and the consolidated table lists it as 215,938 ($ in millions) [1]. This matches the cost of revenue of 62,475 plus gross profit of 153,463, also in millions [4].",
+      "figure_ok": true,
+      "prompt_tokens": 3850,
+      "completion_tokens": 266,
+      "est_cost_usd": 0.000518
+    },
+    {
+      "id": "nvda-datacenter-2026",
+      "answerable": true,
+      "refused": true,
+      "stage": "model",
+      "seconds": 1.25,
+      "figure_ok": false,
+      "prompt_tokens": 3776,
+      "completion_tokens": 157,
+      "est_cost_usd": 0.000456
+    },
+    {
+      "id": "jpm-net-income-2025",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.14,
+      "copy_ratio": 0.2,
+      "copied": false,
+      "answer": "JPMorgan Chase reported net income of $57.0 billion for 2025, down 2% from the prior year [1].",
+      "figure_ok": true,
+      "prompt_tokens": 3634,
+      "completion_tokens": 119,
+      "est_cost_usd": 0.000423
+    },
+    {
+      "id": "jpm-net-revenue-2025",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 5.91,
+      "copy_ratio": 0.0,
+      "copied": false,
+      "answer": "JPMorgan Chase's firmwide overview gives total net revenue of $182.4 billion for 2025, up 3% [3]. A results table, however, lists 2025 total net revenue as 185,581 (in millions), which does not match that figure [2].",
+      "figure_ok": true,
+      "prompt_tokens": 3551,
+      "completion_tokens": 1022,
+      "est_cost_usd": 0.000866
+    }
+  ],
+  "gates": {
+    "recall@5": {
+      "value": 1.0,
+      "threshold": ">= 0.8",
+      "pass": true
+    },
+    "mrr": {
+      "value": 1.0,
+      "threshold": ">= 0.6",
+      "pass": true
+    },
+    "false_accept_rate": {
+      "value": null,
+      "threshold": "<= 0.1",
+      "pass": false
+    },
+    "copy_rate": {
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "pass": true
+    },
+    "figure_accuracy": {
+      "value": 0.875,
+      "threshold": ">= 0.8",
+      "pass": true
+    }
+  }
+}
