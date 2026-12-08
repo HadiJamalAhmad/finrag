@@ -1,0 +1,267 @@
+{
+  "generated_at": "2026-12-08T14:40:43+00:00",
+  "n_cases": 20,
+  "mode": "full",
+  "recall@5": 0.917,
+  "mrr": 0.861,
+  "false_accept_rate": 0.0,
+  "correct_refusal_rate": 1.0,
+  "over_refusal_rate": 0.25,
+  "n_answerable": 12,
+  "n_unanswerable": 8,
+  "copy_rate": 0.0,
+  "figure_accuracy": null,
+  "n_figure_cases": 0,
+  "model": {
+    "preset": "llama-3b",
+    "label": "Meta Llama 3.2 3B",
+    "model_id": "llama3.2:3b",
+    "provider": "ollama",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "hf_revision": null,
+    "gpu": "L4"
+  },
+  "latency_s": {
+    "mean": 4.31,
+    "p50": 1.2,
+    "p95": 49.35
+  },
+  "usage": {
+    "llm_answers": 13,
+    "prompt_tokens": 28445,
+    "completion_tokens": 2135,
+    "llm_seconds": 85.1,
+    "est_cost_usd_total": 0.0189,
+    "est_cost_usd_per_llm_answer": 0.00145
+  },
+  "cases": [
+    {
+      "id": "aapl-supply-risk",
+      "answerable": true,
+      "refused": true,
+      "stage": "model",
+      "seconds": 49.35,
+      "prompt_tokens": 1900,
+      "completion_tokens": 271,
+      "est_cost_usd": 0.010951
+    },
+    {
+      "id": "aapl-segments",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.06,
+      "copy_ratio": 0.242,
+      "copied": false,
+      "answer": "Apple's reportable segments are managed separately to better align with the location of its customers and distribution partners and the unique market dynamics of each geographic region. The main product categories include iPhones, Macs, iPads, Wearables, Home, and Accessories. [1][2]",
+      "prompt_tokens": 2049,
+      "completion_tokens": 57,
+      "est_cost_usd": 0.000218
+    },
+    {
+      "id": "aapl-net-sales-drivers",
+      "answerable": true,
+      "refused": true,
+      "stage": "model",
+      "seconds": 0.93,
+      "prompt_tokens": 2267,
+      "completion_tokens": 41,
+      "est_cost_usd": 0.000191
+    },
+    {
+      "id": "msft-cloud",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.2,
+      "copy_ratio": 0.152,
+      "copied": false,
+      "answer": "Microsoft's management explains the growth of Microsoft Cloud revenue as primarily driven by growth in Microsoft 365 Commercial cloud, with a slight decrease in Microsoft Cloud gross margin percentage due to continued investments in AI infrastructure and growing AI product usage, offset by efficiency gains in Azure and Microsoft 365 Commercial cloud. [1][2][3]",
+      "prompt_tokens": 2248,
+      "completion_tokens": 66,
+      "est_cost_usd": 0.000252
+    },
+    {
+      "id": "msft-ai-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.82,
+      "copy_ratio": 0.026,
+      "copied": false,
+      "answer": "Microsoft discloses several risks related to artificial intelligence, including:\n\n1. Reputational, competitive, or legal harm due to flawed AI models, biased or inaccurate information, or ineffective AI development or deployment practices. [1]\n2. Security, privacy, and execution risks due to the use of AI products and services by customers, who may deploy them in high-risk scenarios or utilize them inappropriately. [2]\n3. Reputational or competitive harm or liability due to the use of AI technol",
+      "prompt_tokens": 1792,
+      "completion_tokens": 217,
+      "est_cost_usd": 0.000611
+    },
+    {
+      "id": "msft-cyber",
+      "answerable": true,
+      "refused": true,
+      "stage": "model",
+      "seconds": 3.66,
+      "prompt_tokens": 1705,
+      "completion_tokens": 305,
+      "est_cost_usd": 0.000796
+    },
+    {
+      "id": "nvda-export",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.65,
+      "copy_ratio": 0.19,
+      "copied": false,
+      "answer": "U.S. export controls may have a disproportionately impact on NVIDIA, potentially disadvantageing the company against certain competitors that sell chips outside the scope of such controls. Export controls have already encouraged customers outside China and other impacted regions to \"design-out\" U.S. semiconductors from their products, and may in the future encourage overseas governments to request that customers purchase from competitors rather than NVIDIA. The possibility of additional export c",
+      "prompt_tokens": 1706,
+      "completion_tokens": 117,
+      "est_cost_usd": 0.000349
+    },
+    {
+      "id": "nvda-datacenter",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 1.47,
+      "copy_ratio": 0.281,
+      "copied": false,
+      "answer": "According to management's discussion, NVIDIA's Data Center revenue was driven by the major platform shifts towards accelerated computing and AI solutions, with revenue from Data Center computing growing 59% driven by demand for their Blackwell computing platform, and revenue from Data Center networking growing 142% driven by the introduction and continued ramp of NVLink compute fabric for GB200 and GB300 systems and the growth of Ethernet and InfiniBand platforms. [1][2]",
+      "prompt_tokens": 2183,
+      "completion_tokens": 92,
+      "est_cost_usd": 0.000308
+    },
+    {
+      "id": "nvda-customers",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.79,
+      "copy_ratio": 0.069,
+      "copied": false,
+      "answer": "NVIDIA's revenue is concentrated among a limited number of direct and indirect customers, with sales to one direct customer representing 22% of total revenue in fiscal year 2026, and sales to two direct customers each representing 11% of total revenue in fiscal year 2025. [1] Indirect customers primarily purchase NVIDIA products through system integrators and distributors, with some individually representing 10% or more of revenue. [2]",
+      "prompt_tokens": 4371,
+      "completion_tokens": 211,
+      "est_cost_usd": 0.000601
+    },
+    {
+      "id": "jpm-credit-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 2.99,
+      "copy_ratio": 0.076,
+      "copied": false,
+      "answer": "JPMorgan Chase describes credit risks as the risk associated with the default or change in credit profile of a client, counterparty, or customer. [1][2]\n\nThe Firm is exposed to credit risk through various business segments, including consumer businesses, wholesale businesses, and investment securities portfolio. [2]\n\nCredit risk is a critical component of JPMorgan Chase's risk management framework, and the Firm defines credit risk policies, procedures, and limits to mitigate this risk. [2]\n\nThe ",
+      "prompt_tokens": 2009,
+      "completion_tokens": 236,
+      "est_cost_usd": 0.000648
+    },
+    {
+      "id": "jpm-legal",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 14.25,
+      "copy_ratio": 0.195,
+      "copied": false,
+      "answer": "Here are the answers to the question based on the provided SEC filings:\n\n[1] JPMorgan Chase is a defendant in a shareholder derivative action pending in the United States District Court for the Eastern District of New York, and it is also involved in numerous other legal proceedings, including private proceedings, public proceedings, government investigations, regulatory enforcement matters, and class action lawsuits.\n\n[2] The excerpt does not provide information on the specific legal proceeding",
+      "prompt_tokens": 2174,
+      "completion_tokens": 246,
+      "est_cost_usd": 0.00315
+    },
+    {
+      "id": "jpm-market-risk",
+      "answerable": true,
+      "refused": false,
+      "stage": "answered",
+      "seconds": 3.34,
+      "copy_ratio": 0.23,
+      "copied": false,
+      "answer": "JPMorgan Chase measures market risk using various metrics, including Value-at-Risk (VaR), stress testing, profit and loss drawdowns, earnings-at-risk, and economic value sensitivity. [1][2]\n\nThe firm's Value-at-Risk (VaR) framework is used to estimate potential losses from adverse market moves, and it is employed across the firm using historical simulation based on data for the previous 12 months. [1]\n\nThe firm's Risk Management VaR is calculated assuming a one-day holding period and an expected",
+      "prompt_tokens": 2008,
+      "completion_tokens": 265,
+      "est_cost_usd": 0.000725
+    },
+    {
+      "id": "tsla-revenue",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "amzn-aws",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "aapl-2009",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "msft-2031",
+      "answerable": false,
+      "refused": true,
+      "stage": "scope",
+      "seconds": 0.0
+    },
+    {
+      "id": "nvda-stock-forecast",
+      "answerable": false,
+      "refused": true,
+      "stage": "model",
+      "seconds": 0.59,
+      "prompt_tokens": 2033,
+      "completion_tokens": 11,
+      "est_cost_usd": 0.000114
+    },
+    {
+      "id": "jpm-ceo-hobby",
+      "answerable": false,
+      "refused": true,
+      "stage": "evidence",
+      "seconds": 0.06
+    },
+    {
+      "id": "aapl-store-employee",
+      "answerable": false,
+      "refused": true,
+      "stage": "evidence",
+      "seconds": 0.07
+    },
+    {
+      "id": "msft-office-lunch",
+      "answerable": false,
+      "refused": true,
+      "stage": "evidence",
+      "seconds": 0.07
+    }
+  ],
+  "gates": {
+    "recall@5": {
+      "value": 0.917,
+      "threshold": ">= 0.8",
+      "pass": true
+    },
+    "mrr": {
+      "value": 0.861,
+      "threshold": ">= 0.6",
+      "pass": true
+    },
+    "false_accept_rate": {
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "pass": true
+    },
+    "copy_rate": {
+      "value": 0.0,
+      "threshold": "<= 0.1",
+      "pass": true
+    }
+  }
+}
