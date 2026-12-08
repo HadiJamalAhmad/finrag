@@ -289,7 +289,7 @@ Read with care:
   `evidence` (0.713 < 0.72). Terse answerable questions sit near the threshold: add such
   cases to the Week 2 suite before touching `min_score`.
 
-The default stays `llama-3b`: best on this suite, cheapest, fastest. Mistral is the
+The default stays `llama-3b` (until 2026-12-08: see "A defect found while filming" below): best on this suite, cheapest, fastest. Mistral is the
 candidate to re-measure on the held-out Week 2 suite (and in the agent, where a 3B model
 struggles with multi-step tool use).
 
@@ -327,6 +327,54 @@ hosted presets as a reference point. Reports: `eval/reports/bakeoff-*.json`.
 - First tried on a desktop RTX 3060 (12 GB) through local Ollama: about 2.5 min per
   question with reasoning on, and the machine became unusable. Bake-offs belong on the
   rented GPU, as above; locally, stay with the 3B or 4B.
+
+**A defect found while filming (2026-12-08): answers that were copies.** Recording a
+demo, `llama-3b`, the default, answered "What were Apple's total net sales in 2026?" by
+pasting excerpt [1], its `[1] (AAPL 10-K ...)` header included. The figure was in it,
+and every guardrail passed it: the figures check confirms each number is in the cited
+text, which a copy satisfies perfectly. The eval could not see it either: it scored
+"answered or refused", never the answer itself.
+
+Measured first, then fixed, in four commits:
+1. `form.py` measures the share of an answer copied word for word from the excerpts
+   (8-word sequences, above 0.6 = a copy) and an echoed header; a new suite,
+   `eval/suites/figures.jsonl`, asks eight headline figures with the value a correct
+   answer states (checked by hand in each 10-K). Gates written before the first run:
+   copy rate <= 0.10, figure accuracy >= 0.80.
+2. In `answer()`, the form check runs before the figures check (a copied header, with
+   its filing date, used to fail the figures check and skip any second chance). A copy
+   is retried once with an explicit instruction, then refused at a new stage, `form`.
+3. Prompt v2: a short answer in the model's own words, "quote" figures instead of
+   "copy" them, one example of the expected form on an invented company.
+4. The default became `mistral-24b`, written in one place (`finrag.models.DEFAULT_MODEL`,
+   checked against the deploy and the page by `tests/test_default_model.py`).
+
+| Model | Copies before (seed / figures) | Copies after | Over-refusal, seed | Figures right | p50, seed |
+|---|---|---|---|---|---|
+| Claude Haiku 5.5 | 0% / 0% | 0% | 0/12 | 7/8 | 2.7 s |
+| GPT-6 Luna | 0% / 0% | 0% | 0/12 | 7/8 | 1.9 s |
+| Qwen3 8B | 0% / 0% | 0% | 0/12 | 7/8 | 8.3 s |
+| **Mistral Small 24B (default)** | 20% / 0% | 0% | **0/12** | 6/8 | 6.9 s |
+| Qwen3 4B | 67% / 0% | 0% | 0/12 | 6/8 | 44 s |
+| Llama 3.2 3B | 60% / 67% | 0% | 5/12 | 4/8 | 0.6 s |
+
+All on Modal (L4 for the open models), same day. Reports:
+`eval/reports/bakeoff-{seed,figures}-{before,p1,p2}-*.json`, every accepted answer's
+text included.
+
+Read with care:
+- **Llama stopped copying and started refusing.** With prompt v2 it declines 5 of the
+  12 answerable seed questions; with v1 it pasted them. Neither is an answer: it is no
+  longer the default, and stays selectable.
+- **Mistral fails the figures gate** (6/8 = 0.75 < 0.80), and the gate is not lowered.
+  One miss is shared by every model: NVIDIA's fiscal 2026 Data Center revenue (193,737)
+  is refused by all six, a retrieval problem (the revenue-by-market table is not
+  retrieved), not an answer-form one. The other is Microsoft's total revenue, which
+  Mistral refuses. Next: the retrieval of financial-statement tables.
+- **Mistral is slower on a cold start**: its 15 GB of weights take longer to load than
+  Llama's 2 GB after the GPU has slept.
+- Qwen3 8B scores one figure more than Mistral and is close in latency on this run; it
+  is the alternative if the figures gap holds on a held-out suite.
 
 ## Mistral 7B on our own GPU with vLLM (2026-11-22)
 
