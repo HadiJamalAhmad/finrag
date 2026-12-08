@@ -310,6 +310,24 @@ hosted presets as a reference point. Reports: `eval/reports/bakeoff-*.json`.
 - The hosted presets send the question and the passages to the vendor: they are a
   yardstick for the open models, not an option where nothing may leave the infrastructure.
 
+**Third run, a new preset** (`bakeoff_all --models qwen3-8b`, seed suite, report
+`eval/reports/bakeoff-qwen3-8b.json`): adding a model was one registry entry and one
+`models.lock` line; the contract tests covered it before it ever ran.
+
+| Model | Where | False accept | Over-refusal | p50 | p95 | Est. cost / LLM answer |
+|---|---|---|---|---|---|---|
+| Qwen3 8B | L4 | 0.00 | **0.000** (0/12) | 14.8 s | 76 s | $0.0048 |
+| Qwen3 4B (above) | A10G | 0.00 | 0.250 (3/12) | 10.8 s | 79 s | $0.0085 |
+
+- The first open model with no over-refusal on this suite, level with the hosted presets,
+  while the questions stay on our GPU. Twice the 4B's parameters, about half its cost per
+  answer here (the L4 is cheaper per second than the A10G).
+- Still 20 tuned cases, and not the same GPU as the 4B row: the 8B is the candidate to
+  re-measure on the held-out suite, not yet the default. It is 7x slower than Llama at p50.
+- First tried on a desktop RTX 3060 (12 GB) through local Ollama: about 2.5 min per
+  question with reasoning on, and the machine became unusable. Bake-offs belong on the
+  rented GPU, as above; locally, stay with the 3B or 4B.
+
 ## Mistral 7B on our own GPU with vLLM (2026-11-22)
 
 Preset `mistral-7b-vllm`: Mistral 7B Instruct v0.3 served by vLLM through its
