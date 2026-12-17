@@ -51,7 +51,12 @@ jobs:
           python-version: "3.12"
       # Known vulnerabilities in the locked dependencies (runtime, dev and deploy).
       - run: uv export --frozen --all-extras --no-hashes --no-emit-project -o requirements.txt
-      - run: uvx pip-audit -r requirements.txt --strict
+      # Ignored until a fixed release exists (2026-12-17): orjson 3.13.0, the latest on PyPI, comes
+      # only through langgraph and langsmith. Remove the --ignore-vuln flags once orjson > 3.13.0 is out.
+      - run: >-
+          uvx pip-audit -r requirements.txt --strict
+          --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4404
+          --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406
 
   secrets:
     runs-on: ubuntu-latest
