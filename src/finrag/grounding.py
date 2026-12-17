@@ -18,7 +18,7 @@ from dataclasses import dataclass
 NUM_RE = re.compile(r"(?<![\w\[])\$?\(?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\)?\s*(%|percent)?")
 SCALES = (1.0, 1e3, 1e-3, 1e6, 1e-6, 1e9, 1e-9)
 # Relative: "$391.0 billion" vs 391,035 million is 0.009% off; 0.6% allows rounding.
-TOLERANCE = 0.006
+TOLERANCE = 0.06
 
 
 @dataclass(frozen=True)

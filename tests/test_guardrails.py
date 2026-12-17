@@ -58,6 +58,13 @@ def test_invented_figure_is_caught():
     assert not r.grounded and r.ungrounded == ["$13,900"]
 
 
+def test_figure_off_by_four_percent_is_caught():
+    # Between legitimate rounding (0.36% above) and gross invention (12.6%): a
+    # plausible wrong figure. Pins TOLERANCE below 4%, on an amount and a percentage.
+    r = grounding.check("Net sales were $12,850 million, up 8.32% [1].", EVIDENCE)
+    assert not r.grounded and r.ungrounded == ["$12,850", "8.32%"]
+
+
 def test_years_citations_and_small_counts_are_not_checked():
     r = grounding.check("In fiscal 2025 [2], the three segments grew 8% [1].", EVIDENCE)
     assert r.grounded
